@@ -98,7 +98,7 @@ A forced ratio near 10 was used as a **starting switching-design assumption**, n
 
 ## 4. Simulation method and verified results
 
-**Analysis:** ngspice DC operating point (\`.op\`) at **TEMP = TNOM = 27 °C**, using generic models defined in the exported netlist as \`.model __Q1 NPN\` and \`.model __Q2 NPN\`.
+**Analysis:** ngspice DC operating point (`.op`) at **TEMP = TNOM = 27 °C**, using generic models defined in the exported netlist as `.model __Q1 NPN` and `.model __Q2 NPN`.
 
 Each input source was set independently to 0 or 5 V, the analysis was rerun, and the output voltage and relevant device currents were copied from the ngspice log.
 
