@@ -34,6 +34,27 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** All numerical values and the engineering conclusion are correct under the idealized assumptions. Torque is expressed in N·m (lowercase m for meters). Available torque exceeds the requirement by 1 N·m. Physical load capacity and losses are not verified.
 
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.2*
+
+## *An 18-tooth gear drives a 54-tooth gear. Calculate the gear ratio.*
+
+> "z.1 = 18 z.2 = 54 i = z.2/z.1 = 54/18 = 3"
+
+**Verification:** Correct. The reduction ratio is 3:1 using the convention i = driven tooth count / driving tooth count.
+
+## *A 25-tooth gear drives a 75-tooth gear. The motor supplies 600 RPM and 0.8 N·m. Calculate the output speed and ideal output torque.*
+
+> "z.1 = 25 z.2 = 75 i = z.2/z.1 = 75/25 = 3. output speed = n.2 = n.1/i = 600/3 = 200rpm. output torque = T.2 = i T.1 = 3 * 0.8 = 2.4 N * m"
+
+**Verification:** Correct ratio, output speed, ideal torque and units. Assumes a compatible gear pair and lossless steady operation.
+
+## *A motor rotates at 1,500 RPM, but the mechanism requires 300 RPM. The driving gear has 20 teeth. How many teeth must the driven gear have?*
+
+> "n.2 = n1/i => i => 1500/300 = 5 ; i = z.2 / z.1 => z.2 = i * z.1 =5(20) = 100 teeth"
+
+**Verification:** Correct. The learner independently determined the required 5:1 ratio and translated it into a driven gear tooth count of 100. This demonstrates requirements-driven design reasoning; geometric compatibility and practical design feasibility would be checked separately.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), and [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html).
