@@ -1,7 +1,7 @@
 # M15 — Single-stage gear transmission
 
 **Field:** Mechanical engineering | **Level:** Foundational  
-**Status:** In progress — project setup; design and verification pending.
+**Status:** In progress — gear fundamentals, ratio and basic geometry assessments completed; design and verification pending.
 
 ## 1. Project summary
 Design and analyze a single-stage external spur-gear transmission in FreeCAD. The project will connect gear geometry with rotational speed, torque and mechanical power.
@@ -41,12 +41,13 @@ Native models, images, exchange exports and drawings will be added as the design
 No CAD model, motion test, physical prototype, measured efficiency, backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance.
 
 ## 10. Demonstrated competencies
-Pending project implementation and verification.
+Instructional assessments have demonstrated torque and mechanical power calculations, ideal gear speed–torque relationships, gear ratio selection from speed requirements, angular displacement and standard spur gear diameter calculations. See [engineering Q&A](engineering_qa.md) for selected verified learner responses. These are instructional competencies; project-specific CAD implementation and verification remain pending.
 
 ## 11. Project files
 | Path | Purpose |
 | --- | --- |
 | [calculations.md](calculations.md) | Engineering analysis and assumptions |
+| [engineering_qa.md](engineering_qa.md) | Selected verified learner responses; supplemental evidence of analytical understanding |
 | [cad/](cad/) | Native editable FreeCAD models |
 | [images/](images/) | Design and verification screenshots |
 | [exports/](exports/) | STEP and optional STL exports |
