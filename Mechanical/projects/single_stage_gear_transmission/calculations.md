@@ -1,42 +1,58 @@
 # M15 — Engineering calculations
 
-**Status:** Pending — no design parameters or calculations have been finalized.
+**Status:** Preliminary geometry calculated and checked; detailed performance analysis and CAD verification pending.
 
 ## 1. Given parameters and units
 | Parameter | Symbol | Unit | Value |
 | --- | --- | --- | --- |
-| Input gear tooth count | z₁ | — | TBD |
-| Output gear tooth count | z₂ | — | TBD |
-| Module | m | mm | TBD |
-| Pressure angle | α | degrees | TBD |
-| Input rotational speed | n₁ | rpm | TBD |
-| Input torque | T₁ | N·m | TBD |
+| Input gear tooth count | z₁ | — | 20 |
+| Output gear tooth count | z₂ | — | 40 (derived) |
+| Module | m | mm | 2 |
+| Reference pressure angle | α | degrees | 20 |
+| Input rotational speed magnitude | n₁ | rpm | 600 |
+| Target output rotational speed magnitude | n₂ | rpm | 300 |
+| Assumed input torque | T₁ | N·m | 0.5 |
 
 ## 2. Assumptions and sign conventions
-Pending. Record the geometry, axis convention, loading assumptions and idealizations used.
+Standard, unshifted, full-depth external involute spur gears with addendum m and dedendum 1.25m. Matching module and reference pressure angle. Parallel Z axes, centers in XY plane, input center (0, 0), output center on positive X. Speed and torque calculations use magnitudes unless sign is specified. Numerical input conditions are educational assumptions, not measured motor data.
 
 ## 3. Gear ratio and tooth counts
-Pending.
+Reduction ratio convention: i = n₁/n₂ = z₂/z₁.
+- i = 600/300 = 2 (2:1 reduction).
+- z₂ = i z₁ = 2 × 20 = 40 teeth.
+- Check: 40/20 = 2.
 
 ## 4. Module, pitch diameters and center distance
-Pending.
+For the assumed tooth system: d = mz; dₐ = d + 2m; d_f = d − 2.5m.
+
+| Dimension | Input gear | Output gear |
+| --- | --- | --- |
+| Pitch diameter | 2 × 20 = 40 mm | 2 × 40 = 80 mm |
+| Outside diameter | 40 + 4 = 44 mm | 80 + 4 = 84 mm |
+| Root diameter | 40 − 5 = 35 mm | 80 − 5 = 75 mm |
+
+Nominal center distance a = (d₁ + d₂)/2 = (40 + 80)/2 = 60 mm.
+Independent check: a = m(z₁ + z₂)/2 = 2(20 + 40)/2 = 60 mm.
+Nominal CAD centers: (0, 0) mm and (60, 0) mm.
 
 ## 5. Angular velocity and rotational direction
-Pending.
+Predicted output speed magnitude n₂ = 600/2 = 300 rpm. For external gears, direction reverses when viewed from the same axial direction. Ideal signed displacement relation: Δθ₂ = −Δθ₁/2; a +360° input produces −180° output relative to its initial phase. Conversion to rad/s and detailed analysis are reserved for Chapter 2.
 
 ## 6. Input and ideal output torque
-Pending.
+Pending Chapter 2 project calculations.
 
 ## 7. Mechanical power
-Pending.
+Pending Chapter 2 project calculations.
 
 ## 8. Efficiency and backlash
 Pending. Distinguish assumed efficiency and geometric clearance from measured physical results.
 
 ## 9. Calculation verification
-Pending. Check units, arithmetic, physical consistency and agreement with CAD observations where applicable.
+Gear ratio, integer tooth count, all six diameters and center distance independently recalculated and confirmed. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
-Pending.
+- [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
+- [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
+- [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)
 
-This file records finalized engineering analysis, not personal study exercises. See [project documentation](documentation.md) for requirements and verification results.
+This file records project-specific engineering analysis, not personal practice exercises. See [project documentation](documentation.md) for requirements and verification results.
