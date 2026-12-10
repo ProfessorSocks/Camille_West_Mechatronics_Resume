@@ -120,6 +120,33 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct after targeted instruction. The numerical examples correctly illustrate F_r = F_t tan(α) for a fixed tangential force of 100 N and operating pressure angles of 20° and 25°. Values rounded to two decimals. The learner supported the conceptual explanation with numerical evidence. These are instructional values, not project-specific bearing loads.
 
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.5 (project design laboratory)*
+
+## *For M15, the input speed is 600 rpm and target output speed is 300 rpm. Calculate the reduction ratio and the driven tooth count for a 20-tooth driving gear.*
+
+> "1. i = 2
+>
+> 2. z.2 = 40 teeth"
+
+**Verification:** Correct: i = 600/300 = 2 and z₂ = 2 × 20 = 40.
+
+## *Calculate the pitch, outside and root diameters of the 20-tooth and 40-tooth M15 gears, each with module 2 mm.*
+
+> "1. d = 40mm ; d.a = 44mm ; d.f = 35mm
+>
+> 2. d = 80mm ; d.a = 84mm ; d.f = 75mm"
+
+**Verification:** All six dimensions agree with standard unshifted full-depth geometry using d = mz, dₐ = d + 2m and d_f = d − 2.5m.
+
+## *Calculate the nominal center distance of the M15 gears and determine the driven gear X-coordinate if the driving gear is at X = 0 mm and the centers lie along the X-axis.*
+
+> "1. a = 60mm
+>
+> 2. Assuming the centers are the focal point, if the center of the driving gear is at x = 0mm we would add a (the center distance) to that value. since I calculated a to be 60mm I will do 0mm + 60mm which results in 60mm. therefore the driven gear's center will be at 60mm"
+
+**Verification:** Correct. The nominal center distance is (40 + 80)/2 = 60 mm. With the driven gear placed on positive X, its center of rotation is at X = 60 mm. This translates analytical geometry to CAD placement. Center of rotation is the preferred technical term. Actual CAD placement is pending.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
