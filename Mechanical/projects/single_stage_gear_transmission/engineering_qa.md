@@ -87,6 +87,41 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct. The learner connects the geometric parameter to physical tooth size and spacing. At constant tooth count, pitch diameter d = mz and circular pitch p = πm both increase proportionally with module.
 
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.4*
+
+## *Gear 1 has a pitch diameter of 30 mm. Gear 2 has a pitch diameter of 60 mm. Calculate the nominal center distance.*
+
+> "45mm"
+
+**Verification:** Correct for standard unshifted external spur gears: a = (30 + 60)/2 = 45 mm.
+
+## *Gear A has a module of 1 mm. Gear B has a module of 2 mm. Are they compatible for conventional spur gear meshing? Why?*
+
+> "Not sure, but I believe no, because the size and spacing of thier teeth may be too different to properly apply force."
+
+**Verification:** Correct reasoning, with uncertainty explicitly reported by the learner. Conventional mating spur gears require matching module and reference pressure angle.
+
+## *Two gears are positioned significantly closer together than their nominal center distance. What mechanical problem could this cause?*
+
+> "reduced clearance and possible interferance. not sure tho"
+
+**Verification:** Correct, with uncertainty explicitly reported. Reduced center distance may reduce clearance and cause tooth interference or binding.
+
+## *Two conventional spur gears have the same module, but one has a 20° reference pressure angle and the other has a 25° reference pressure angle. Can we use them as a standard mating pair? Why?*
+
+> "No, different pressure angles result in different involute geometries and base pitches"
+
+**Verification:** Correct after targeted instruction. For equal module, different reference pressure angles yield unequal base pitches, since p_b = πm cos(α). The pair is not compatible as a conventional standard mating pair.
+
+## *If tangential force stays the same but pressure angle increases, what happens to the force pushing the gears apart?*
+
+> "the radial force increases. ex angle = 20, radial force = 36.40 N; angle = 25, radial force = 46.63 N"
+
+**Verification:** Correct after targeted instruction. The numerical examples correctly illustrate F_r = F_t tan(α) for a fixed tangential force of 100 N and operating pressure angles of 20° and 25°. Values rounded to two decimals. The learner supported the conceptual explanation with numerical evidence. These are instructional values, not project-specific bearing loads.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
+
+Additional Lesson 1.4 references: [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html); [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html).
