@@ -55,6 +55,38 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct. The learner independently determined the required 5:1 ratio and translated it into a driven gear tooth count of 100. This demonstrates requirements-driven design reasoning; geometric compatibility and practical design feasibility would be checked separately.
 
+## *A transmission has a 2:1 reduction ratio. The driving gear rotates 90°. How many degrees does the driven gear rotate?*
+
+> "what is i? 2? 90/2 = 45 degrees?"
+
+**Verification:** Correct after guided instruction. The ratio i is 2 and the output angular displacement magnitude is 45°.
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.3*
+
+## *A gear has 30 teeth and a module of 2 mm. Calculate its pitch diameter.*
+
+> "d = m * z = 2 * 30 = 60mm"
+
+**Verification:** Correct equation, substitution and result: 60 mm.
+
+## *A gear has a pitch diameter of 40 mm and a module of 1 mm. Calculate its outside diameter.*
+
+> "42mm"
+
+**Verification:** Correct for standard, unshifted full-depth spur gear geometry: 40 + 2(1) = 42 mm.
+
+## *A gear has a pitch diameter of 60 mm and a module of 2 mm. Calculate its root diameter.*
+
+> "55mm"
+
+**Verification:** Correct for the standard full-depth tooth proportions used in this lesson: 60 − 2.5(2) = 55 mm.
+
+## *Two gears have the same number of teeth. Gear A has a module of 1 mm, while Gear B has a module of 3 mm. Which gear is physically larger, and why?*
+
+> "B, because it module controls the size and spacing between the teeth. if the module is bigger that means there is more spacing or bigger teeth thus resulting in a bigger size"
+
+**Verification:** Correct. The learner connects the geometric parameter to physical tooth size and spacing. At constant tooth count, pitch diameter d = mz and circular pitch p = πm both increase proportionally with module.
+
 ---
 
-Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), and [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html).
+Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
