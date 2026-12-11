@@ -1,0 +1,154 @@
+# M15 — Engineering Questions and Answers
+
+Selected correct learner responses from the single-stage gear transmission project. These demonstrate analytical reasoning and engineering fundamentals; they are instructional examples, not finalized transmission specifications or physical test results. Answers are quoted as submitted, with minor Markdown formatting normalization only. Reviewer notes clarify notation or assumptions where necessary. Responses corrected after instruction are identified as such.
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.1*
+
+## *A gear experiences a tangential force of 15 N at a radius of 30 mm. Calculate its torque in N·m.*
+
+> "T = F * r = 15N * 30mm = 450 N*mm = 0.45 N * m"
+
+**Verification:** Correct equation, arithmetic and unit conversion.
+
+## *A large gear drives a smaller gear. How would this affect speed and ideal torque?*
+
+> "Assuming the inverse, speed would go up while Torque would go down"
+
+**Verification:** Correct for a compatible gear pair operating ideally.
+
+## *A small external spur gear rotates counterclockwise and drives a larger external spur gear. In which direction does the larger gear rotate, and why?*
+
+> "clockwise because they rotate in opposite directions"
+
+**Verification:** Correct for two directly meshing external gears viewed from the same axial direction. Corrective assessment, answered correctly after instruction.
+
+## *A motor produces 0.4 N·m of torque at 120 rad/s. An ideal gear transmission triples its torque. Calculate input power, output torque, output angular velocity and output power.*
+
+> "P = Tw = 0.4 * 120 = 48 Watt. T.2 = 3(0.4) = 1.2. w.2 = (T.1 * w.1)/T.2 = 40. P.2 = 1.2 * 40 => P.2 = 48"
+
+**Verification:** Corrective assessment, answered correctly after instruction. All numerical values are correct. Output torque is 1.2 N·m, output angular speed is 40 rad/s and output power is 48 W. Calculations use magnitudes and assume ideal steady operation.
+
+## *A robotic joint requires 5 N·m of torque. Its motor produces 2 N·m at 90 rad/s. An ideal transmission triples the motor's torque. Calculate output torque, whether the joint can overcome the required load torque, and output angular velocity.*
+
+> "T.2 = 3(2) = 6 N*M. yes 6 >= 5 w.2 = (2 * 90)/6 = 30 rad/s"
+
+**Verification:** All numerical values and the engineering conclusion are correct under the idealized assumptions. Torque is expressed in N·m (lowercase m for meters). Available torque exceeds the requirement by 1 N·m. Physical load capacity and losses are not verified.
+
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.2*
+
+## *An 18-tooth gear drives a 54-tooth gear. Calculate the gear ratio.*
+
+> "z.1 = 18 z.2 = 54 i = z.2/z.1 = 54/18 = 3"
+
+**Verification:** Correct. The reduction ratio is 3:1 using the convention i = driven tooth count / driving tooth count.
+
+## *A 25-tooth gear drives a 75-tooth gear. The motor supplies 600 RPM and 0.8 N·m. Calculate the output speed and ideal output torque.*
+
+> "z.1 = 25 z.2 = 75 i = z.2/z.1 = 75/25 = 3. output speed = n.2 = n.1/i = 600/3 = 200rpm. output torque = T.2 = i T.1 = 3 * 0.8 = 2.4 N * m"
+
+**Verification:** Correct ratio, output speed, ideal torque and units. Assumes a compatible gear pair and lossless steady operation.
+
+## *A motor rotates at 1,500 RPM, but the mechanism requires 300 RPM. The driving gear has 20 teeth. How many teeth must the driven gear have?*
+
+> "n.2 = n1/i => i => 1500/300 = 5 ; i = z.2 / z.1 => z.2 = i * z.1 =5(20) = 100 teeth"
+
+**Verification:** Correct. The learner independently determined the required 5:1 ratio and translated it into a driven gear tooth count of 100. This demonstrates requirements-driven design reasoning; geometric compatibility and practical design feasibility would be checked separately.
+
+## *A transmission has a 2:1 reduction ratio. The driving gear rotates 90°. How many degrees does the driven gear rotate?*
+
+> "what is i? 2? 90/2 = 45 degrees?"
+
+**Verification:** Correct after guided instruction. The ratio i is 2 and the output angular displacement magnitude is 45°.
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.3*
+
+## *A gear has 30 teeth and a module of 2 mm. Calculate its pitch diameter.*
+
+> "d = m * z = 2 * 30 = 60mm"
+
+**Verification:** Correct equation, substitution and result: 60 mm.
+
+## *A gear has a pitch diameter of 40 mm and a module of 1 mm. Calculate its outside diameter.*
+
+> "42mm"
+
+**Verification:** Correct for standard, unshifted full-depth spur gear geometry: 40 + 2(1) = 42 mm.
+
+## *A gear has a pitch diameter of 60 mm and a module of 2 mm. Calculate its root diameter.*
+
+> "55mm"
+
+**Verification:** Correct for the standard full-depth tooth proportions used in this lesson: 60 − 2.5(2) = 55 mm.
+
+## *Two gears have the same number of teeth. Gear A has a module of 1 mm, while Gear B has a module of 3 mm. Which gear is physically larger, and why?*
+
+> "B, because it module controls the size and spacing between the teeth. if the module is bigger that means there is more spacing or bigger teeth thus resulting in a bigger size"
+
+**Verification:** Correct. The learner connects the geometric parameter to physical tooth size and spacing. At constant tooth count, pitch diameter d = mz and circular pitch p = πm both increase proportionally with module.
+
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.4*
+
+## *Gear 1 has a pitch diameter of 30 mm. Gear 2 has a pitch diameter of 60 mm. Calculate the nominal center distance.*
+
+> "45mm"
+
+**Verification:** Correct for standard unshifted external spur gears: a = (30 + 60)/2 = 45 mm.
+
+## *Gear A has a module of 1 mm. Gear B has a module of 2 mm. Are they compatible for conventional spur gear meshing? Why?*
+
+> "Not sure, but I believe no, because the size and spacing of thier teeth may be too different to properly apply force."
+
+**Verification:** Correct reasoning, with uncertainty explicitly reported by the learner. Conventional mating spur gears require matching module and reference pressure angle.
+
+## *Two gears are positioned significantly closer together than their nominal center distance. What mechanical problem could this cause?*
+
+> "reduced clearance and possible interferance. not sure tho"
+
+**Verification:** Correct, with uncertainty explicitly reported. Reduced center distance may reduce clearance and cause tooth interference or binding.
+
+## *Two conventional spur gears have the same module, but one has a 20° reference pressure angle and the other has a 25° reference pressure angle. Can we use them as a standard mating pair? Why?*
+
+> "No, different pressure angles result in different involute geometries and base pitches"
+
+**Verification:** Correct after targeted instruction. For equal module, different reference pressure angles yield unequal base pitches, since p_b = πm cos(α). The pair is not compatible as a conventional standard mating pair.
+
+## *If tangential force stays the same but pressure angle increases, what happens to the force pushing the gears apart?*
+
+> "the radial force increases. ex angle = 20, radial force = 36.40 N; angle = 25, radial force = 46.63 N"
+
+**Verification:** Correct after targeted instruction. The numerical examples correctly illustrate F_r = F_t tan(α) for a fixed tangential force of 100 N and operating pressure angles of 20° and 25°. Values rounded to two decimals. The learner supported the conceptual explanation with numerical evidence. These are instructional values, not project-specific bearing loads.
+
+
+*Chapter 1 — Gear fundamentals and geometry, Lesson 1.5 (project design laboratory)*
+
+## *For M15, the input speed is 600 rpm and target output speed is 300 rpm. Calculate the reduction ratio and the driven tooth count for a 20-tooth driving gear.*
+
+> "1. i = 2
+>
+> 2. z.2 = 40 teeth"
+
+**Verification:** Correct: i = 600/300 = 2 and z₂ = 2 × 20 = 40.
+
+## *Calculate the pitch, outside and root diameters of the 20-tooth and 40-tooth M15 gears, each with module 2 mm.*
+
+> "1. d = 40mm ; d.a = 44mm ; d.f = 35mm
+>
+> 2. d = 80mm ; d.a = 84mm ; d.f = 75mm"
+
+**Verification:** All six dimensions agree with standard unshifted full-depth geometry using d = mz, dₐ = d + 2m and d_f = d − 2.5m.
+
+## *Calculate the nominal center distance of the M15 gears and determine the driven gear X-coordinate if the driving gear is at X = 0 mm and the centers lie along the X-axis.*
+
+> "1. a = 60mm
+>
+> 2. Assuming the centers are the focal point, if the center of the driving gear is at x = 0mm we would add a (the center distance) to that value. since I calculated a to be 60mm I will do 0mm + 60mm which results in 60mm. therefore the driven gear's center will be at 60mm"
+
+**Verification:** Correct. The nominal center distance is (40 + 80)/2 = 60 mm. With the driven gear placed on positive X, its center of rotation is at X = 60 mm. This translates analytical geometry to CAD placement. Center of rotation is the preferred technical term. Actual CAD placement is pending.
+
+---
+
+Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
+
+Additional Lesson 1.4 references: [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html); [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html).
