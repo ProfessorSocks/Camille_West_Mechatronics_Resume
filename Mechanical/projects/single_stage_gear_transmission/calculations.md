@@ -36,7 +36,12 @@ Independent check: a = m(z₁ + z₂)/2 = 2(20 + 40)/2 = 60 mm.
 Nominal CAD centers: (0, 0) mm and (60, 0) mm.
 
 ## 5. Angular velocity and rotational direction
-Predicted output speed magnitude n₂ = 600/2 = 300 rpm. For external gears, direction reverses when viewed from the same axial direction. Ideal signed displacement relation: Δθ₂ = −Δθ₁/2; a +360° input produces −180° output relative to its initial phase. Conversion to rad/s and detailed analysis are reserved for Chapter 2.
+Predicted output speed magnitude n₂ = 600/2 = 300 rpm. For external gears, direction reverses when viewed from the same axial direction. Ideal signed displacement relation: Δθ₂ = −Δθ₁/2; a +360° input produces −180° output relative to its initial phase. 
+
+Angular speed magnitudes (Lesson 2.1): ω = 2πn/60, with n in rpm.
+- Input: ω₁ = 2π(600)/60 = 20π ≈ 62.83 rad/s.
+- Output: ω₂ = 2π(300)/60 = 10π ≈ 31.42 rad/s.
+- Check: exact angular speed ratio ω₁/ω₂ = 2, consistent with the selected gear ratio. If input rotation is positive, signed output angular velocity is negative. Retain exact values for subsequent power calculations.
 
 ## 6. Input and ideal output torque
 Pending Chapter 2 project calculations.
@@ -48,7 +53,7 @@ Pending Chapter 2 project calculations.
 Pending. Distinguish assumed efficiency and geometric clearance from measured physical results.
 
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance independently recalculated and confirmed. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
