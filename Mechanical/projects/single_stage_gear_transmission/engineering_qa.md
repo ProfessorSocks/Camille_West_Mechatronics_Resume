@@ -147,6 +147,16 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct. The nominal center distance is (40 + 80)/2 = 60 mm. With the driven gear placed on positive X, its center of rotation is at X = 60 mm. This translates analytical geometry to CAD placement. Center of rotation is the preferred technical term. Actual CAD placement is pending.
 
+*Chapter 2 — Speed, torque and mechanical power, Lesson 2.1 — Angular velocity*
+
+## *Convert the M15 input speed of 600 rpm and output speed of 300 rpm to angular speeds in rad/s.*
+
+> "1. n.1 = 62.83 rad/s
+>
+> 2. n.2 = 31.42 rad/s"
+
+**Verification:** Both numerical values and units are correct to two decimal places. Notation clarification: angular speed is denoted by ω, whereas n denotes rotational speed in rpm. These are analytical predictions, not measured speeds.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
