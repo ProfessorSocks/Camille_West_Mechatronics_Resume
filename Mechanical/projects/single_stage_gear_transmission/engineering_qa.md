@@ -191,6 +191,26 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct. P = W/t = 100/5 = 20 W. These three responses are instructional examples, not measured project results.
 
+*Chapter 2 — Speed, torque and mechanical power, Lesson 2.4 — Motor requirements and transmission selection*
+
+## *A brushed DC motor has a no-load speed of 1,200 rpm, stall torque of 2 N·m and applied load torque of 0.5 N·m. Calculate its predicted operating speed.*
+
+> "900 RPM"
+
+**Verification:** Correct under the approximate linear torque-speed model at constant voltage: n = 1200(1 − 0.5/2) = 900 rpm. This does not establish a thermally permissible operating point.
+
+## *A robotic mechanism requires 150 rpm and 2.4 N·m at its output. With an ideal 4:1 reduction, calculate required motor operating speed and torque.*
+
+> "n.1  = 600 RPM ; T.1 = 0.6 N * m"
+
+**Verification:** Correct. Required speed = 4 × 150 = 600 rpm; required torque = 2.4/4 = 0.6 N·m. Both requirements must be met simultaneously. Real losses would increase the required input torque.
+
+## *A robot requires 0.8 N·m continuously. An engineer selects a motor with stall torque of 1 N·m and continuous rated torque of 0.3 N·m, arguing that the stall torque exceeds the requirement. What is wrong with this reasoning?*
+
+> "Stall torque and rated torque are very different. Stall torque is only when movement is prevented. If he relies on the torque from the stall he could overwork the motor. the rated torque is what they want because they need continuous motiom"
+
+**Verification:** Correct. Stall torque occurs at zero speed for the stated supply condition, and does not establish sustainable torque. The required continuous torque exceeds the stated rating by a factor of 0.8/0.3 ≈ 2.67. The learner recognizes overload risk and the relevance of continuous ratings. The rated operating speed, thermal conditions and duty must also be checked. These are hypothetical motor-selection exercises, not selection or testing of a real motor for M15.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
