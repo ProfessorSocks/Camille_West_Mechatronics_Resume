@@ -171,6 +171,26 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct after targeted instruction. 20 tan(20°) = 7.2794 N, which rounds to 7.28 N. Assumes frictionless contact. The project-specific predictions are documented separately in calculations.md.
 
+*Chapter 2 — Speed, torque and mechanical power, Lesson 2.3 — Mechanical work and power*
+
+## *A force of 20 N moves an object 3 m in the direction of the force. Calculate mechanical work.*
+
+> "W = 60 J"
+
+**Verification:** Correct. W = Fs = 20 × 3 = 60 J for constant parallel force.
+
+## *A motor applies a constant torque of 3 N·m through one complete revolution (2π radians). Calculate mechanical work.*
+
+> "W = 18.85 J"
+
+**Verification:** Correct. W = Tθ = 6π J ≈ 18.85 J for constant torque in the direction of rotation.
+
+## *A machine performs 100 J of mechanical work in 5 seconds. Calculate average mechanical power.*
+
+> "P = 20 W"
+
+**Verification:** Correct. P = W/t = 100/5 = 20 W. These three responses are instructional examples, not measured project results.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
