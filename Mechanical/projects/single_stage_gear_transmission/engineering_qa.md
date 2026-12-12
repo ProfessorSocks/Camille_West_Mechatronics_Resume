@@ -157,6 +157,20 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Both numerical values and units are correct to two decimal places. Notation clarification: angular speed is denoted by ω, whereas n denotes rotational speed in rpm. These are analytical predictions, not measured speeds.
 
+*Chapter 2 — Speed, torque and mechanical power, Lesson 2.2 — Tangential force and transmitted torque*
+
+## *A gear has a torque of 0.8 N·m and a pitch radius of 40 mm. Calculate its tangential force in newtons.*
+
+> "F.t = T/r = 800 N * mm / 40mm = 20 N"
+
+**Verification:** Correct after targeted instruction. Conversion from 0.8 N·m to 800 N·mm gives consistent units and a tangential force of 20 N. This is a practice example rather than the M15 design condition.
+
+## *Using the preceding tangential force, calculate the radial force at a pressure angle of 20°.*
+
+> "F.r = F.t tan(ang) = 20 tan(20) = 7.28 N"
+
+**Verification:** Correct after targeted instruction. 20 tan(20°) = 7.2794 N, which rounds to 7.28 N. Assumes frictionless contact. The project-specific predictions are documented separately in calculations.md.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
