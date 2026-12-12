@@ -44,7 +44,12 @@ Angular speed magnitudes (Lesson 2.1): ω = 2πn/60, with n in rpm.
 - Check: exact angular speed ratio ω₁/ω₂ = 2, consistent with the selected gear ratio. If input rotation is positive, signed output angular velocity is negative. Retain exact values for subsequent power calculations.
 
 ## 6. Input and ideal output torque
-Pending Chapter 2 project calculations.
+Lesson 2.2 — equivalent mesh forces under steady, idealized, frictionless operation at the nominal center distance. Input torque is assumed, not measured.
+- Convert pitch radii: r₁ = 20 mm = 0.020 m; r₂ = 40 mm = 0.040 m.
+- Tangential force: Fₜ = T₁/r₁ = 0.5/0.020 = 25 N. Equivalently, 500 N·mm / 20 mm = 25 N.
+- Ideal output torque: T₂ = Fₜr₂ = 25 × 0.040 = 1.00 N·m. Independent check: iT₁ = 2 × 0.5 = 1.00 N·m.
+- Radial separating force: Fᵣ = Fₜ tan(α) = 25 tan(20°) ≈ 9.10 N. The operating pressure angle equals the reference angle at the nominal center distance.
+- These are resultant mesh force components, not necessarily loads on an individual tooth or individual bearing. Actual bearing reactions depend on support geometry; component strength and dynamic loads remain unverified.
 
 ## 7. Mechanical power
 Pending Chapter 2 project calculations.
@@ -53,9 +58,10 @@ Pending Chapter 2 project calculations.
 Pending. Distinguish assumed efficiency and geometric clearance from measured physical results.
 
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
+- [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
 - [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
 - [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)
