@@ -1,0 +1,6 @@
+# Local compiled artifacts
+*.exe
+*.o
+*.obj
+*.out
+build/
