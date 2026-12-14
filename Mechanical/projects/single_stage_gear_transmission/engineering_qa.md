@@ -211,6 +211,26 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct. Stall torque occurs at zero speed for the stated supply condition, and does not establish sustainable torque. The required continuous torque exceeds the stated rating by a factor of 0.8/0.3 ≈ 2.67. The learner recognizes overload risk and the relevance of continuous ratings. The rated operating speed, thermal conditions and duty must also be checked. These are hypothetical motor-selection exercises, not selection or testing of a real motor for M15.
 
+*Chapter 2 — Speed, torque and mechanical power, Lesson 2.5 — Transmission performance calculation laboratory*
+
+## *Calculate M15 input and ideal output power given 0.5 N·m at 20π rad/s and 1 N·m at 10π rad/s.*
+
+> "P.1 = 31.42 W ; P.2 = 31.42 W. this implies a 2:1 gear ratio as i = T.2/T.1 = 1.0/0.5 = 2"
+
+**Verification:** Both power values and the ideal torque ratio are correct. Exact power is 10π W on each shaft. Equal power by itself does not establish a particular gear ratio; the ideal torque ratio does.
+
+## *For the hypothetical 300 rpm, 0.8 N·m load with 25% torque margin and 2:1 ideal reduction, calculate design output torque, required input torque and input speed.*
+
+> "a. T.out+m = 0.8 * 1.25 = 1 N * m b.T.in = (0.8/2) * 1.25 = 0.5 N * m c. N.in = 300 * 2 = 600 RPM"
+
+**Verification:** All three results are correct. Applying the margin before or after dividing by the fixed ideal reduction gives the same result.
+
+## *Which fictional motors satisfy both the 0.5 N·m minimum and 600 rpm requirements? A: 0.4 N·m; B: 0.6 N·m; C: 1.2 N·m, each at 600 rpm.*
+
+> "b & c because 0.6 & 1.2 are > 0.5"
+
+**Verification:** Correct after targeted instruction. B and C both meet the specified ideal operating requirements. B is the preferred choice when minimizing mass and cost; the learner selected B but used the word “maximizes” rather than “minimizes” in the explanation, so that wording is not recorded as a correct rationale. No real motor is selected.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
