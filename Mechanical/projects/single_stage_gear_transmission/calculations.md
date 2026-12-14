@@ -1,6 +1,6 @@
 # M15 — Engineering calculations
 
-**Status:** Preliminary geometry calculated and checked; detailed performance analysis and CAD verification pending.
+**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD and practical validation pending.
 
 ## 1. Given parameters and units
 | Parameter | Symbol | Unit | Value |
@@ -52,13 +52,32 @@ Lesson 2.2 — equivalent mesh forces under steady, idealized, frictionless oper
 - These are resultant mesh force components, not necessarily loads on an individual tooth or individual bearing. Actual bearing reactions depend on support geometry; component strength and dynamic loads remain unverified.
 
 ## 7. Mechanical power
-Pending Chapter 2 project calculations.
+Lesson 2.5 — ideal steady-state operation, using exact angular speed values and shaft torque magnitudes.
+- Input: P₁ = T₁ω₁ = 0.5(20π) = 10π W ≈ 31.42 W.
+- Output: P₂ = T₂ω₂ = 1(10π) = 10π W ≈ 31.42 W.
+- Independent work check: one input revolution transfers W₁ = 0.5(2π) = π J; half an output revolution transfers W₂ = 1(π) = π J.
+- Over an illustrative 60 s interval, E₁ = E₂ = 10π(60) = 600π J ≈ 1,884.96 J. These are ideal mechanical energy transfers, not electrical energy consumption.
+- Equal input and output shaft power follows from the lossless steady-state assumption, not from torque multiplication alone.
+
+### 7.1 Illustrative motor requirements and screening
+Hypothetical load: 300 rpm, continuous load torque 0.8 N·m, chosen design margin 25%.
+- Design output torque = 0.8(1.25) = 1.0 N·m.
+- Minimum ideal motor torque = 1.0/2 = 0.5 N·m at 2(300) = 600 rpm.
+- All candidate specifications below are fictional continuous operating points.
+
+| Candidate | Torque at 600 rpm (N·m) | Mass (g) | Cost (USD) | Ideal screening |
+| --- | --- | --- | --- | --- |
+| A | 0.4 | 100 | 15 | Fails margin requirement |
+| B | 0.6 | 200 | 25 | Feasible; preferred |
+| C | 1.2 | 450 | 50 | Feasible; heavier and more costly |
+
+B minimizes mass and cost among candidates meeting the ideal speed and torque requirements. This is a selection exercise, not a real motor purchase or validation. Losses, acceleration, duty, thermal limits, controller and supply requirements must be assessed for real selection.
 
 ## 8. Efficiency and backlash
 Pending. Distinguish assumed efficiency and geometric clearance from measured physical results.
 
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
