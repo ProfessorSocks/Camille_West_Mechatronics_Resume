@@ -21,10 +21,9 @@ int main(void)
     printf("Hexadecimal XOR Mask: 0x%02X\n", (unsigned int)xormask);
     printf("Hexadecimal status after XOR Mask: 0x%02X\n", (unsigned int)status);
     // Task 4
-    uint8_t status2 = 0x09;
     uint8_t emergency_stop = 0x40;
-    status2 &= emergency_stop;
-    printf("Hexadecimal emergency_stop: 0x%02X\n",(unsigned int)status2);
-    printf("Decmial emergency_stop: %u\n",(unsigned int)status2);
+    status &= emergency_stop;
+    printf("Hexadecimal emergency_stop: 0x%02X\n",(unsigned int)status);
+    printf("Decmial emergency_stop: %u\n",(unsigned int)status);
     return 0;
 }
