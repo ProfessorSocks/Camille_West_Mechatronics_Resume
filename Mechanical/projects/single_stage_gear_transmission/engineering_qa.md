@@ -231,6 +231,20 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct after targeted instruction. B and C both meet the specified ideal operating requirements. B is the preferred choice when minimizing mass and cost; the learner selected B but used the word “maximizes” rather than “minimizes” in the explanation, so that wording is not recorded as a correct rationale. No real motor is selected.
 
+*Chapter 3 — Complete transmission design laboratory, Lesson 3.6*
+
+## *At module 2 mm, if the plate margin factor increases from 7.5 to 10, what are the new support plate length and width?*
+
+> "P.length = 100 mm ; P.width = 40 mm"
+
+**Verification:** Correct independently: M = 10 × 2 = 20 mm; length = 60 + 2(20) = 100 mm; width = 40 mm.
+
+## *If module increases from 2 to 3 mm with 20 and 40 teeth unchanged, calculate pitch diameters and center distance.*
+
+> "D.driving = 60 mm ; D.driven = 120 mm ; Center distance = 90"
+
+**Verification:** Correct independently; all dimensions are in mm. Center distance = (60 + 120)/2 = 90 mm.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
