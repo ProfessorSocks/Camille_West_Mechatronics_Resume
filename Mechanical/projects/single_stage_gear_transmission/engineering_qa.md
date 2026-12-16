@@ -245,8 +245,31 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct independently; all dimensions are in mm. Center distance = (60 + 120)/2 = 90 mm.
 
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.1 — Mechanical efficiency*
+
+## *A transmission receives 200 W and delivers 170 W. Calculate its efficiency and power loss.*
+
+> "n = 0.85 or 85% ; P.loss = 200 - 170 = 30 W"
+
+**Verification:** Correct independently. η = 170/200 = 0.85 = 85%; power loss = 30 W. The symbol η (eta), rather than n, denotes efficiency.
+
+## *A transmission receives 60 W at 92% efficiency. Calculate its useful output power and power loss.*
+
+> "P.out = 55.2 W ; P.loss = 4.8W"
+
+**Verification:** Correct independently. P_out = 0.92 × 60 = 55.2 W and P_loss = 60 − 55.2 = 4.8 W.
+
+## *An engineer claims that a gear transmission is 100% efficient because its CAD assembly rotates smoothly. Explain the error.*
+
+> "CAD gears are kinematically modelled, which means that they do not account for forces or mass. He should do physical performance modelling which accounts for causes and limits of motion like forces and mass"
+
+**Verification:** Correct core reasoning: the joint-constrained motion model used in M15 is kinematic and does not establish mechanical efficiency. CAD can contain mass properties, and dynamic models can include inertia and forces; the specific kinematic check does not solve the force and loss behavior. A performance prediction would need a relevant loss model (e.g., friction and load), while actual efficiency requires physical input/output power measurements. The learner appropriately distinguishes motion verification from physical performance evaluation.
+
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
 
 Additional Lesson 1.4 references: [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html); [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html).
+
+Additional Lesson 4.1 references: [OpenStax — Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy); [FreeCAD — Getting started with the Assembly Workbench](https://freecad.github.io/Website/news/tutorial-getting-started-with-the-assembly-workbench/).
