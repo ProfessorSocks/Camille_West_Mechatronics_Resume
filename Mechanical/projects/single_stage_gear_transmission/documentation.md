@@ -1,7 +1,7 @@
 # M15 — Single-stage gear transmission
 
 **Field:** Mechanical engineering | **Level:** Foundational  
-**Status:** In progress — preliminary geometry and ideal analytical performance complete; CAD implementation and practical verification pending.
+**Status:** In progress — parametric CAD assembly and preliminary functional testing complete; quantitative verification pending.
 
 ## 1. Project summary
 Design and analyze a single-stage external spur-gear transmission in FreeCAD. The project will connect gear geometry with rotational speed, torque and mechanical power.
@@ -26,10 +26,10 @@ Design and analyze a single-stage external spur-gear transmission in FreeCAD. Th
 | Nominal center distance | 60 mm |
 | CAD | FreeCAD and free workbenches only |
 
-The numerical inputs are instructional design assumptions, not specifications of a selected physical motor. Face width, shaft interfaces and backlash settings remain to be selected.
+The numerical inputs are instructional design assumptions, not specifications of a selected physical motor. The implemented educational design uses 10 mm face width, 8 mm nominal shaft and bore diameter, 30 mm shafts, and a 90 × 30 × 5 mm support plate. Physical fit, backlash and retention remain unvalidated.
 
 ## 4. Tools and methods
-FreeCAD version, workbenches and dependencies: pending selection and recording.
+FreeCAD 1.0.2 on Windows; FCGear 1.4.0 for involute gears, Spreadsheet for master parameters, Part for shafts, Part Design for the support plate, and native Assembly for joint-based kinematics. Spreadsheet aliases and expressions drive geometry.
 
 ## 5. Engineering design
 Selected a 20-tooth driving gear and derived a 40-tooth driven gear from the 2:1 speed reduction requirement. Module 2 mm and matching 20° reference pressure angles provide a conventional, readily inspectable educational gear pair. Nominal pitch/outside/root diameters are 40/44/35 mm and 80/84/75 mm respectively. Gear centers lie at (0, 0) and (60, 0) mm with parallel Z axes. Initial tooth phase must be set during assembly.
@@ -38,25 +38,43 @@ Selected a 20-tooth driving gear and derived a 40-tooth driven gear from the 2:1
 See [calculations.md](calculations.md) for assumptions, equations and analytical results. At the assumed 600 rpm and 0.5 N·m input, predicted output is 300 rpm and 1.0 N·m in the opposite direction. Ideal shaft power is 31.42 W on both sides; tangential and radial mesh forces are 25 N and 9.10 N respectively. Over an illustrative 60 s interval, ideal transferred energy is 1,884.96 J. A hypothetical motor screening exercise demonstrates backward requirements analysis and cost/mass trade-offs; no physical motor has been selected.
 
 ## 7. Implementation
-Native models, images, exchange exports and drawings will be added as the design progresses.
+Implemented two parametric involute gears with concentric bores, two cylindrical shafts and a support plate with two shaft openings. The plate is grounded; two revolute joints connect shafts to plate, two fixed joints connect gears to shafts, and one gear joint couples shaft rotation at the intended 2:1 ratio. The intended mechanism has one independent rotational degree of freedom. Joint-based rotation was demonstrated interactively by the learner; the gear joint is an ideal kinematic constraint, not a contact or load simulation.
+
+Nominal geometry is controlled by the master spreadsheet. The plate margin factor is 7.5, giving a 15 mm margin, 90 mm length and 30 mm width. Nominal axial layout: shafts span Z = −10 to 20 mm, plate −10 to −5 mm, gears 0 to 10 mm; intended plate-to-gear gap 5 mm. The screenshot labels “Plate minimum X/Y” show positive 15 values; these may be directed sketch distances rather than signed coordinates. Verify actual coordinates and clarify labels in Chapter 4.
+
+### CAD evidence
+![Isometric assembly](images/01-Isometric_assembly.png)
+![Top view](images/02-Topview.png)
+![Side view](images/03-Side_view.png)
+![Master spreadsheet](images/04-Master_spreadsheet.png)
+
+Four committed screenshots were retrieved and visually inspected: they show the assembled components, apparent tooth engagement, axial alignment and nominal spreadsheet values. They are qualitative evidence, not dimensional or interference measurements.
 
 ## 8. Verification and results
 | Verification item | Method | Acceptance criterion | Result |
 | --- | --- | --- | --- |
-| Gear geometry | Compare CAD nominal parameters and measured geometry with analytical predictions | Target agreement within 0.01 mm for nominal diameters and center distance; assess any root-profile differences separately | Pending CAD; analytical values checked |
-| Speed ratio and direction | Compare input and output angular displacement in CAD with predictions | +360° input → −180° output relative to initial phase; within 0.1° of predicted displacement at selected positions | Pending CAD |
+| Gear geometry | Compare CAD nominal parameters and measured geometry with analytical predictions | Target agreement within 0.01 mm for nominal diameters and center distance; assess any root-profile differences separately | Spreadsheet nominal values checked against screenshot; CAD measurements pending |
+| Speed ratio and direction | Compare input and output angular displacement in CAD with predictions | +360° input → −180° output relative to initial phase; within 0.1° of predicted displacement at selected positions | Coupled rotation reported; numerical angular verification pending |
 | Mesh and clearance | Inspect tooth phase and check unintended solid overlap at sampled positions | No unintended positive-volume interference above CAD numerical tolerance at sampled positions; document sampling and tolerance | Pending CAD |
 | Ideal torque and power | Check analytical relationships and units | Ideal input and output power agree before rounding | Pass (analytical only): 10π W on each shaft |
 | Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Pending |
 | Efficiency losses | Identify loss mechanisms and distinguish estimates from measured efficiency | Identify relevant loss mechanisms and label assumptions; no claim of measured efficiency | Pending |
 
+### Preliminary parametric experiments
+| Input change | Predicted geometry | Learner-reported result |
+| --- | --- | --- |
+| Plate margin factor 7.5 → 10 at module 2 mm | Plate 90 × 30 → 100 × 40 mm; center distance unchanged at 60 mm | Plate grew; gear and shaft positions unchanged; coupled rotation preserved |
+| Module 2 → 3 mm with margin factor restored to 7.5 | Pitch diameters 60/120 mm; center distance 90 mm; plate 135 × 45 mm; ratio unchanged | Both gears grew; learner reported correct overall behavior |
+
+Preliminary functional tests passed based on learner observations. Exact dimensions, updated gear-joint radii and numerical motion were not independently measured. The committed spreadsheet screenshot shows nominal module 2 and margin factor 7.5 restored.
+
 The numerical CAD acceptance tolerances above are proposed educational checks, not manufacturing tolerances or industry standards. A sampled interference check is not proof of continuous collision-free operation.
 
 ## 9. Limitations and improvements
-No CAD model, motion test, physical prototype, measured efficiency, backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance.
+CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance.
 
 ## 10. Demonstrated competencies
-Instructional assessments have demonstrated torque and mechanical power calculations, ideal gear speed–torque relationships, gear ratio selection from speed requirements, angular displacement, standard spur gear diameter calculations, center distance, nominal CAD positioning, angular speed conversion, mesh force analysis, work and energy, motor operating point calculations and requirements-based candidate screening. See [engineering Q&A](engineering_qa.md) for selected verified learner responses. These are instructional competencies; project-specific CAD implementation and verification remain pending.
+Instructional assessments have demonstrated torque and mechanical power calculations, ideal gear speed–torque relationships, gear ratio selection from speed requirements, angular displacement, standard spur gear diameter calculations, center distance, nominal CAD positioning, angular speed conversion, mesh force analysis, work and energy, motor operating point calculations and requirements-based candidate screening. See [engineering Q&A](engineering_qa.md) for selected verified learner responses. CAD implementation additionally demonstrates spreadsheet-driven geometry, parametric interfaces, joint-based assembly, and preliminary dependency testing. Quantitative verification remains pending.
 
 ## 11. Project files
 | Path | Purpose |

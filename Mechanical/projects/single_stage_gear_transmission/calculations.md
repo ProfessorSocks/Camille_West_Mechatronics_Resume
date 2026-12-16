@@ -1,6 +1,6 @@
 # M15 — Engineering calculations
 
-**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD and practical validation pending.
+**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; quantitative CAD and physical validation pending.
 
 ## 1. Given parameters and units
 | Parameter | Symbol | Unit | Value |
@@ -73,11 +73,24 @@ Hypothetical load: 300 rpm, continuous load torque 0.8 N·m, chosen design margi
 
 B minimizes mass and cost among candidates meeting the ideal speed and torque requirements. This is a selection exercise, not a real motor purchase or validation. Losses, acceleration, duty, thermal limits, controller and supply requirements must be assessed for real selection.
 
+## 7.2 Parametric support and shaft geometry (Chapter 3)
+Nominal face width b = 10 mm, shaft diameter 8 mm, shaft length Ls = 30 mm. Shaft radius = 4 mm; centered shaft lower Z = (b − Ls)/2 = −10 mm. Plate thickness 5 mm, lower Z = −10 mm; nominal axial gap to gear bottom = 5 mm.
+
+Plate margin M = km, length Lp = a + 2M, width Wp = 2M, where k is dimensionless and a is center distance. Nominal k = 7.5 yields M = 15 mm, Lp = 90 mm, Wp = 30 mm. Intended signed XY bounds: −15 to 75 mm and −15 to 15 mm; screenshot shows positive entries for minimum X/Y, so confirm actual sketch coordinates rather than treating those values as signed bounds.
+
+| Case | Module (mm) | Margin factor | Pitch diameters (mm) | Center distance (mm) | Plate length × width (mm) | Pitch radii (mm) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nominal | 2 | 7.5 | 40/80 | 60 | 90 × 30 | 20/40 |
+| A | 2 | 10 | 40/80 | 60 | 100 × 40 | 20/40 |
+| B | 3 | 7.5 | 60/120 | 90 | 135 × 45 | 30/60 |
+
+Ratio i = z₂/z₁ = 2 in all cases; changing common module does not alter tooth counts. Values are analytical predictions, not CAD measurements. Learner reported successful preliminary geometry and motion behavior in both experiments; actual joint radii at module 3 and exact dimensions remain unverified.
+
 ## 8. Efficiency and backlash
 Pending. Distinguish assumed efficiency and geometric clearance from measured physical results.
 
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. CAD dimensions, motion and tooth engagement are not yet verified. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
