@@ -8,7 +8,7 @@ int main(void)
     printf("Initial status: 0x%02X\n", (unsigned int)status);
 
     // Task 1
-    status = status | 0x04;
+    status |= 0x04;
     printf("Hexadecimal set bit 2/temp warning: 0x%02X\n", (unsigned int)status);
     // Task 2
     uint8_t mask = 0x08; 
@@ -21,8 +21,10 @@ int main(void)
     printf("Hexadecimal XOR Mask: 0x%02X\n", (unsigned int)xormask);
     printf("Hexadecimal status after XOR Mask: 0x%02X\n", (unsigned int)status);
     // Task 4
+    uint8_t status2 = 0x09;
     uint8_t emergency_stop = 0x40;
-    printf("Hexadecimal emergency_stop: 0x%02X\n",(unsigned int)emergency_stop);
-    printf("Decmial emergency_stop: %u\n",(unsigned int)emergency_stop);
+    status2 &= emergency_stop;
+    printf("Hexadecimal emergency_stop: 0x%02X\n",(unsigned int)status2);
+    printf("Decmial emergency_stop: %u\n",(unsigned int)status2);
     return 0;
 }
