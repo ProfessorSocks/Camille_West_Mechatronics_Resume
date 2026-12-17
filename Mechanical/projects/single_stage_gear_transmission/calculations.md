@@ -105,7 +105,7 @@ Sensitivity study with i = 2, input torque 0.5 N·m, input speed 600 rpm, and ou
 
 Results calculated without intermediate rounding; independently rounded table entries may differ by 0.01 W when subtracted. For fixed input speed and ratio the output speed remains constant. A real motor may change speed under changes in load. The 0.5 N·m input condition does not satisfy the illustrative 1 N·m design requirement at either nonideal efficiency; the fictional candidate B (0.6 N·m at 600 rpm) meets it at 90% but not 80%.
 
-The master spreadsheet implementation and parameter-change verification are pending. Kinematic CAD motion alone cannot establish transmission efficiency. No physical loss, load capacity or actual motor performance has been verified.
+The learner confirmed the spreadsheet output-torque cell (B36) changed to 0.80 N·m after setting the assumed efficiency (B31) to 0.80. This agrees with the expected analytical response; the other dependent cell values were not individually confirmed. Kinematic CAD motion alone cannot establish transmission efficiency. No physical loss, load capacity or actual motor performance has been verified.
 
 ### 8.2 Backlash and clearance
 Pending. Geometric clearance and measured physical backlash must be distinguished from assumed efficiency.
