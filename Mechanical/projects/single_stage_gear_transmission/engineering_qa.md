@@ -265,6 +265,17 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct core reasoning: the joint-constrained motion model used in M15 is kinematic and does not establish mechanical efficiency. CAD can contain mass properties, and dynamic models can include inertia and forces; the specific kinematic check does not solve the force and loss behavior. A performance prediction would need a relevant loss model (e.g., friction and load), while actual efficiency requires physical input/output power measurements. The learner appropriately distinguishes motion verification from physical performance evaluation.
 
+## *Suppose M15 must deliver 1 N·m at the output while operating at 90% efficiency. Calculate the required input torque.*
+
+> "T.1 = 0.5555"
+
+**Verification:** Correct method and approximate numerical result. T₁ = 1/(0.90 × 2) = 0.555555… N·m, or 0.5556 N·m rounded to four decimal places.
+
+## *If transmission efficiency decreases from 90% to 80%, but the motor maintains 600 rpm and 0.5 N·m, does the output rotational speed decrease, the output torque decrease, or both? Explain why.*
+
+> "Torque decreases, because T.2 = 0.5 * 2 * 0.80 = 0.8 which is a decrease from 0.90"
+
+**Verification:** Correct independently. The predicted output torque decreases from 0.90 N·m to 0.80 N·m. The output speed remains 300 rpm with input speed and reduction ratio held constant. These are efficiency-adjusted analytical estimates, not measured performance.
 
 ---
 
@@ -273,3 +284,5 @@ Technical references: [OpenStax — Torque](https://openstax.org/books/universit
 Additional Lesson 1.4 references: [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html); [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html).
 
 Additional Lesson 4.1 references: [OpenStax — Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy); [FreeCAD — Getting started with the Assembly Workbench](https://freecad.github.io/Website/news/tutorial-getting-started-with-the-assembly-workbench/).
+
+[Additional reference — Jönköping University: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html).
