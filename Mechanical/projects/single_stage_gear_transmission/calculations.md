@@ -87,7 +87,28 @@ Plate margin M = km, length Lp = a + 2M, width Wp = 2M, where k is dimensionless
 Ratio i = z₂/z₁ = 2 in all cases; changing common module does not alter tooth counts. Values are analytical predictions, not CAD measurements. Learner reported successful preliminary geometry and motion behavior in both experiments; actual joint radii at module 3 and exact dimensions remain unverified.
 
 ## 8. Efficiency and backlash
-Pending. Distinguish assumed efficiency and geometric clearance from measured physical results.
+
+### 8.1 Efficiency-adjusted performance (Lesson 4.1)
+For steady forward power transmission using shaft torque and rotational speed magnitudes, η = P₂/P₁ = T₂ω₂/(T₁ω₁). With i = ω₁/ω₂:
+- Estimated output torque T₂ = ηiT₁.
+- Estimated useful output power P₂ = ηP₁.
+- Power loss P_loss = P₁ − P₂.
+- Required input torque for a specified output torque T_req is T_req/(ηi), provided η > 0.
+
+Sensitivity study with i = 2, input torque 0.5 N·m, input speed 600 rpm, and output speed 300 rpm. Efficiency values are illustrative assumptions only; no measured or manufacturer-specified efficiency is available.
+
+| Assumed efficiency | Output torque (N·m) | Input power (W) | Useful output power (W) | Power loss (W) | Input torque required for 1 N·m output (N·m) |
+| --- | --- | --- | --- | --- | --- |
+| 100% (ideal reference) | 1.00 | 31.42 | 31.42 | 0.00 | 0.5000 |
+| 90% | 0.90 | 31.42 | 28.27 | 3.14 | 0.5556 |
+| 80% | 0.80 | 31.42 | 25.13 | 6.28 | 0.6250 |
+
+Results calculated without intermediate rounding; independently rounded table entries may differ by 0.01 W when subtracted. For fixed input speed and ratio the output speed remains constant. A real motor may change speed under changes in load. The 0.5 N·m input condition does not satisfy the illustrative 1 N·m design requirement at either nonideal efficiency; the fictional candidate B (0.6 N·m at 600 rpm) meets it at 90% but not 80%.
+
+The learner confirmed the spreadsheet output-torque cell (B36) changed to 0.80 N·m after setting the assumed efficiency (B31) to 0.80. This agrees with the expected analytical response; the other dependent cell values were not individually confirmed. Kinematic CAD motion alone cannot establish transmission efficiency. No physical loss, load capacity or actual motor performance has been verified.
+
+### 8.2 Backlash and clearance
+Pending. Geometric clearance and measured physical backlash must be distinguished from assumed efficiency.
 
 ## 9. Calculation verification
 Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
@@ -96,6 +117,7 @@ Gear ratio, integer tooth count, all six diameters and center distance and both 
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
 - [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
+- [Jönköping University — Applied Mechanics: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html)
 - [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)
 
 This file records project-specific engineering analysis, not personal practice exercises. See [project documentation](documentation.md) for requirements and verification results.

@@ -1,0 +1,13 @@
+* E09 - Generic two-input AND gate (instructional XSPICE model)
+* Not a manufacturer-validated 74LS08 or 74HC08 model.
+.SUBCKT AND2 A B Y
+
+A1 [A B] [DA DB] ADC_MODEL
+A2 [DA DB] DY AND_MODEL
+A3 [DY] [Y] DAC_MODEL
+
+.MODEL ADC_MODEL adc_bridge(in_low=1.5 in_high=3.5)
+.MODEL AND_MODEL d_and(rise_delay=10n fall_delay=10n)
+.MODEL DAC_MODEL dac_bridge(out_low=0 out_high=5 t_rise=1n t_fall=1n)
+
+.ENDS AND2
