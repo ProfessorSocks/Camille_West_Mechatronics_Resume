@@ -17,9 +17,9 @@ int main(void)
     uint8_t implict_result = a + b;
     uint8_t explicit_result = (uint8_t)(a + b);
 
-    printf("promoted result = %u , implict result = %u ,explict_result = %u\n", promoted_result, implict_result, explicit_result);
+    printf("promoted result = %d , implict result = %u ,explict_result = %u\n", promoted_result, implict_result, explicit_result);
     // Task 3
     uint8_t status = 0x49;
-    printf("status size = %zu, status inverse size = %zu, hex status inverse = %#X02", sizeof(status), sizeof(~status) , (uint8_t)(~status));
+    printf("status size = %zu, status inverse size = %zu, hex status inverse = %#02X", sizeof(status), sizeof(~status) , (uint8_t)(~status));
     return 0;
 }
