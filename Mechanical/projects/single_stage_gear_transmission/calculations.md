@@ -149,7 +149,7 @@ The initial minimum principal reading was transcribed as −241 MPa, inconsisten
 
 ### 8.4 Exploratory material comparison — PLA-generic
 
-The learner independently repeated the static FEM experiment using the FreeCAD material preset PLA-generic. The following are learner-reported console results, compared with the reference steel baseline. Both runs report a 2.0 mm maximum mesh-size setting and identical peak node coordinates; identical mesh topology, applied loads, boundary conditions, and actual material properties still require confirmation.
+The learner independently repeated the static FEM experiment using the FreeCAD material preset PLA-generic. The following are learner-reported console results, compared with the reference steel baseline. Both runs report a 2.0 mm maximum mesh-size setting and identical peak node coordinates; both results now report 111,943 result nodes. Identical mesh topology, applied loads, and boundary conditions still require confirmation. Material cards and displacement were subsequently extracted from the document by Python.
 
 | Quantity | PLA-generic minimum (MPa) | PLA-generic maximum (MPa) |
 | --- | ---: | ---: |
@@ -158,9 +158,27 @@ The learner independently repeated the static FEM experiment using the FreeCAD m
 | Intermediate principal | −3.35711 | 3.77240 |
 | Minimum principal | −24.21078 | 2.69045 |
 
-Maximum equivalent stress was 1.45079 MPa (3.4436%) below the reference steel result (42.13013 MPa). Peak node 1460 remained at (3.54182, 1.85889, 10.0) mm. This is consistent with a bore-edge stress concentration, subject to the same location and mesh-sensitivity caveats as the baseline. PLA displacement and elastic properties have not yet been recorded. Under otherwise identical force-controlled, homogeneous linear elastic conditions with fixed Poisson ratio and zero prescribed displacement, scaling Young's modulus scales displacement inversely but does not change the stress field. Different Poisson ratios may alter the stress distribution. Lower calculated stress alone does not imply greater strength, stiffness, or safety. A generic isotropic elastic PLA model does not capture print-direction anisotropy, creep, temperature dependence or failure. Material-specific allowable stress and validated load/model inputs would be necessary for any strength assessment.
+Maximum equivalent stress was 1.45079 MPa (3.4436%) below the reference steel result (42.13013 MPa). Peak node 1460 remained at (3.54182, 1.85889, 10.0) mm. This is consistent with a bore-edge stress concentration, subject to the same location and mesh-sensitivity caveats as the baseline. Under otherwise identical force-controlled, homogeneous linear elastic conditions with fixed Poisson ratio and zero prescribed displacement, scaling Young's modulus scales displacement inversely but does not change the stress field. Different Poisson ratios may alter the stress distribution. Lower calculated stress alone does not imply greater strength, stiffness, or safety. A generic isotropic elastic PLA model does not capture print-direction anisotropy, creep, temperature dependence or failure. Material-specific allowable stress and validated load/model inputs would be necessary for any strength assessment.
 
-Reference: [A. F. Bower, Applied Mechanics of Solids — Linear Elastic Materials](https://solidmechanics.org/Text/Chapter3_2/Chapter3_2.htm).
+**Material properties and displacement — console extraction**
+
+| Property | CalculiX-Steel | PLA-Generic |
+| --- | ---: | ---: |
+| Young's modulus (GPa) | 210 | 3.64 |
+| Poisson ratio | 0.30 | 0.36 |
+| Density (kg/m³) | 7900 | 1240 |
+| Listed yield strength (MPa) | Not specified | 35.9 |
+| Listed ultimate tensile strength (MPa) | Not specified | 26.4 |
+| Maximum displacement (mm) | 0.0009464770693 | 0.05555413998 |
+| Result nodes | 111943 | 111943 |
+
+Unit conversion: 1 kg/(mm·s²) = 0.001 MPa; 1 kg/mm³ = 10⁹ kg/m³. Values are material-card data, not measured specimen properties. The two result objects, CCX_Results (PLA) and CCX_Results001 (steel), agree with the previously reported peak stresses. The steel preset density read from the actual document is 7900 kg/m³, rather than the illustrative 7850 kg/m³ assumed in the original setup.
+
+The inverse-modulus scaling estimate, holding geometry, applied force, and Poisson ratio constant, is E_steel/E_PLA = 210/3.64 = 57.6923. Predicted PLA maximum displacement from steel result = 0.0009464770693 × 57.6923 = 0.05460445 mm. Observed displacement ratio = 0.05555413998/0.0009464770693 = 58.6957. The computed PLA displacement exceeds the simplified estimate by 1.7392%; different Poisson ratios (0.30 and 0.36) could contribute. This is numerical consistency evidence, not experimental validation.
+
+The PLA-generic material card lists ultimate tensile strength below yield strength. This is inconsistent if both are conventional engineering stresses from the same tensile test, so the strength entries are unverified and must not be used as design allowables. The computed global peak exceeds the listed yield strength; a linear elastic model cannot predict post-yield deformation or fracture, and the bore-edge hotspot has not been shown to converge. No valid factor of safety is claimed. Steel strength is unspecified.
+
+References: [A. F. Bower, Applied Mechanics of Solids — Linear Elastic Materials](https://solidmechanics.org/Text/Chapter3_2/Chapter3_2.htm); [MIT — Mechanical properties definitions](https://web.mit.edu/course/3/3.11/www/pset03/Definitions.pdf).
 
 ## 9. Calculation verification
 Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
