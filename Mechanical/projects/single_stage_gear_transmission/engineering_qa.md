@@ -277,6 +277,26 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct independently. The predicted output torque decreases from 0.90 N·m to 0.80 N·m. The output speed remains 300 rpm with input speed and reduction ratio held constant. These are efficiency-adjusted analytical estimates, not measured performance.
 
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.2.1 — Backlash and clearance*
+
+## *Why can eliminating all backlash be undesirable?*
+
+> "Eliminating all the backlash is undesirable because of imperfections. Too little backlash can cause binding, Insufficient lubrication clearance, increased wear, and potential interference."
+
+**Verification:** Correct for conventional spur gear pairs. Manufacturing and assembly deviations and thermal expansion can require an allowance for running clearance. The learner recognizes the tradeoff between backlash and reliable meshing.
+
+## *A robotic arm changes direction frequently. Would excessive backlash primarily affect its positioning accuracy or its geometric gear ratio?*
+
+> "Excessive backlash would cause reduced positioning accuracy, delayed reversal response, noise and impact loading, and excessive mechanical play. So it would affect its accuracy. But it wouldn't affect its gear ratio."
+
+**Verification:** Correct. Excessive backlash can cause lost motion on reversal and degrade positional repeatability. The tooth-count ratio is unchanged after contact is re-established.
+
+## *What is the difference between backlash and radial clearance?*
+
+> "Backlash is the distance between mating gear tooth flanks. Radial clearance is the space between a gear's tooth tip and the mating gear's tooth root"
+
+**Verification:** Correct distinction. Circumferential backlash is measured along the operating pitch circle, with the mating gear held stationary; radial clearance concerns the tooth tip and opposing root. These are geometric quantities, not measured results for M15.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
@@ -286,3 +306,5 @@ Additional Lesson 1.4 references: [Carnegie Mellon University — Introduction t
 Additional Lesson 4.1 references: [OpenStax — Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy); [FreeCAD — Getting started with the Assembly Workbench](https://freecad.github.io/Website/news/tutorial-getting-started-with-the-assembly-workbench/).
 
 [Additional reference — Jönköping University: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html).
+
+Additional Lesson 4.2 reference: [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/).
