@@ -95,6 +95,9 @@ The project scope was expanded to investigate failure mechanisms using the free 
 
 The stress ranges were verified against copied Python results. The peak location suggests boundary-condition sensitivity, not necessarily tooth bending failure. Mesh convergence, actual load direction, root-region stress, and physical material/load validation are pending. See [calculations.md](calculations.md) for the complete stress ranges, modeling assumptions, and data-transcription correction. The native FEM file and result screenshots have not yet been confirmed in the repository.
 
+### Exploratory material sensitivity
+The learner independently reran the preliminary single-gear FEM with PLA-generic, obtaining a maximum von Mises stress of 40.67934 MPa, 3.44% lower than the reference steel result (42.13013 MPa). The reported peak node and maximum mesh-size setting remained unchanged. This is an exploratory numerical comparison, not a validated material-selection or strength result; actual material properties, displacement, shared load and mesh settings, and root-region stress remain to be established. See [calculations.md](calculations.md#84-exploratory-material-comparison--pla-generic).
+
 ## 9. Limitations and improvements
 CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analysis is a separate, simplified load model; its peak stress is not a demonstrated safety factor or allowable torque.
 
