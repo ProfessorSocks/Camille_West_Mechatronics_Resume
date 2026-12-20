@@ -147,6 +147,21 @@ Mesh maximum element-size setting: 2.0 mm (actual local element sizes and elemen
 
 The initial minimum principal reading was transcribed as −241 MPa, inconsistent with the reported maximum Von Mises and global maximum-principal range. Python extraction corrected it to −24.15051 MPa. The bore-edge hotspot could be influenced by the idealized fixed constraint and stress singularity; mesh sensitivity and the stress in the loaded root region must be investigated separately. Global maximum equivalent stress must not be directly equated to the Lewis nominal root bending estimate. No yield, fatigue, contact-pressure or physical load capacity claim is made.
 
+### 8.4 Exploratory material comparison — PLA-generic
+
+The learner independently repeated the static FEM experiment using the FreeCAD material preset PLA-generic. The following are learner-reported console results, compared with the reference steel baseline. Both runs report a 2.0 mm maximum mesh-size setting and identical peak node coordinates; identical mesh topology, applied loads, boundary conditions, and actual material properties still require confirmation.
+
+| Quantity | PLA-generic minimum (MPa) | PLA-generic maximum (MPa) |
+| --- | ---: | ---: |
+| Von Mises | 0.00005962 | 40.67934 |
+| Maximum principal | −2.84781 | 25.00590 |
+| Intermediate principal | −3.35711 | 3.77240 |
+| Minimum principal | −24.21078 | 2.69045 |
+
+Maximum equivalent stress was 1.45079 MPa (3.4436%) below the reference steel result (42.13013 MPa). Peak node 1460 remained at (3.54182, 1.85889, 10.0) mm. This is consistent with a bore-edge stress concentration, subject to the same location and mesh-sensitivity caveats as the baseline. PLA displacement and elastic properties have not yet been recorded. Under otherwise identical force-controlled, homogeneous linear elastic conditions with fixed Poisson ratio and zero prescribed displacement, scaling Young's modulus scales displacement inversely but does not change the stress field. Different Poisson ratios may alter the stress distribution. Lower calculated stress alone does not imply greater strength, stiffness, or safety. A generic isotropic elastic PLA model does not capture print-direction anisotropy, creep, temperature dependence or failure. Material-specific allowable stress and validated load/model inputs would be necessary for any strength assessment.
+
+Reference: [A. F. Bower, Applied Mechanics of Solids — Linear Elastic Materials](https://solidmechanics.org/Text/Chapter3_2/Chapter3_2.htm).
+
 ## 9. Calculation verification
 Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
 
