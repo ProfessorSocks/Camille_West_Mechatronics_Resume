@@ -330,6 +330,32 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct comparison. For the same circumferential backlash, the smaller pitch radius yields greater angular backlash (θ_b = jₜ/r). Values are referred to the respective shaft with the other gear held fixed.
 
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.3 — Failure modes and design limits*
+
+## *During the backlash experiment, doubling the circumferential backlash doubled the calculated angular backlash. Why did radial clearance remain unchanged?*
+
+> "radial clearance is calculated from C = a - ((d.a1 + d.f2)/2). it has nothing to do with backlash"
+
+**Verification:** Correct reasoning for the controlled test: c = a − (dₐ₁ + d_f₂)/2, and changing only the individual tooth-thickness allowances leaves these three parameters unchanged. In general an adjustment to center distance or profile geometry can affect both backlash and radial clearance, so they are not universally independent.
+
+## *Using the Lewis equation, calculate estimated bending stress if M15's face width increases from 10 to 20 mm while all other variables stay constant.*
+
+> "Bending stress.2 = 2.08 MPa, it shrinks proportionally. if Y = 0.15 or halves it doubles (8.333). if M doubles or M = 4 it shrinks to 2.08. if F.t doubles it doubles"
+
+**Verification:** Correct independently. With Fₜ = 25 N, b = 20 mm, m = 2 mm and illustrative Y = 0.30, σ_b = 25/(20 × 2 × 0.30) ≈ 2.0833 MPa. Additional sensitivity comparisons are correct relative to the original 10 mm face width baseline (4.1667 MPa), varying one parameter at a time. The learner went beyond the prompt to identify inverse dependence on b, m and Y and direct dependence on Fₜ. In an actual design a module change also changes the pitch radius and, for fixed shaft torque, the tangential force. Y is not a validated M15 form factor; no material strength rating follows.
+
+## *If small pits develop on the gear tooth contact surface rather than the tooth root, which failure mode is occurring?*
+
+> "Pitting"
+
+**Verification:** Correct. Pitting is a contact-fatigue damage mode.
+
+## *Why is successful FreeCAD assembly rotation insufficient evidence that the gears can withstand the specified input torque?*
+
+> "Because it is kinematically modelled right now. it has no input or output torque or load or friction."
+
+**Verification:** Correct for the particular joint-driven kinematic model. Spreadsheet torque values are analytical inputs rather than applied mechanical loads. A distinct structural/load model, appropriate material assumptions and verification are needed to estimate stress and deformation.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
@@ -341,3 +367,5 @@ Additional Lesson 4.1 references: [OpenStax — Conservation of Energy](https://
 [Additional reference — Jönköping University: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html).
 
 Additional Lesson 4.2 reference: [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/).
+
+Additional Lesson 4.3 reference: [Jönköping University — Applied Mechanics: Gear strength](https://mechanics.ju.se/MachineElements/gear-strength.html).
