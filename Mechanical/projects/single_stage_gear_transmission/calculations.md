@@ -130,6 +130,23 @@ Two learner-provided spreadsheet screenshots show B42 at 0.15 mm and 0.30 mm, do
 
 Quantitative CAD contact/free-play measurement, interference sampling and physical validation remain pending. The constrained gear joint cannot demonstrate physical backlash or efficiency.
 
+### 8.3 Preliminary tooth-bending FEM analysis (Lesson 4.3.3)
+The driving gear was exported as an isolated STEP geometry and analyzed separately from the kinematic assembly in FreeCAD 1.0.2 with Gmsh and CalculiX. The reference steel model uses illustrative elastic properties E = 210,000 MPa, ν = 0.30 and ρ = 7,850 kg/m³. Intended boundary conditions: fixed cylindrical bore and a 26.60 N distributed resultant load on one tooth flank, using an approximate normal direction. Nominal resultant from ideal mesh forces is 25/cos(20°) ≈ 26.60 N. Exact material, load reference, direction and element order must still be inspected in the saved FEM model; no physical material or contact model is represented.
+
+Lewis nominal bending estimate with illustrative Y = 0.30: σ_b = Fₜ/(bmY) = 25/(10 × 2 × 0.30) = 4.1667 MPa. Doubling the face width with all other variables fixed gives 2.0833 MPa. This is an instructional sizing estimate, not a validated tooth strength rating.
+
+**Run 1 — learner-reported solver result and Python extraction**
+| Quantity | Minimum (MPa) | Maximum (MPa) |
+| --- | --- | --- |
+| Von Mises | 0.00004835 | 42.13013 |
+| Maximum principal | −2.29671 | 25.05503 |
+| Intermediate principal | −2.53588 | 2.82365 |
+| Minimum principal | −24.15051 | 2.06544 |
+
+Mesh maximum element-size setting: 2.0 mm (actual local element sizes and element count not yet recorded). Maximum displacement reported from UI: 946.48 nm = 0.00094648 mm. Peak von Mises node 1460, coordinates (3.54182, 1.85889, 10.0) mm. Assuming the isolated gear center is at (0,0), radial position sqrt(x²+y²) ≈ 4.0000 mm, consistent with the nominal 8 mm bore edge at the top face, not the tooth root.
+
+The initial minimum principal reading was transcribed as −241 MPa, inconsistent with the reported maximum Von Mises and global maximum-principal range. Python extraction corrected it to −24.15051 MPa. The bore-edge hotspot could be influenced by the idealized fixed constraint and stress singularity; mesh sensitivity and the stress in the loaded root region must be investigated separately. Global maximum equivalent stress must not be directly equated to the Lewis nominal root bending estimate. No yield, fatigue, contact-pressure or physical load capacity claim is made.
+
 ## 9. Calculation verification
 Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
 
@@ -138,6 +155,8 @@ Gear ratio, integer tooth count, all six diameters and center distance and both 
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
 - [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
 - [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/)
+- [Jönköping University — Applied Mechanics: Gear strength](https://mechanics.ju.se/MachineElements/gear-strength.html)
+- [Jönköping University — Applied Mechanics: Finite element analysis](https://mechanics.ju.se/SolidMechanics/FiniteElementAnalysis.html)
 - [Jönköping University — Applied Mechanics: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html)
 - [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)
 
