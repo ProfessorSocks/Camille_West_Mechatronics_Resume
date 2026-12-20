@@ -42,6 +42,11 @@ Implemented two parametric involute gears with concentric bores, two cylindrical
 
 Nominal geometry is controlled by the master spreadsheet. The plate margin factor is 7.5, giving a 15 mm margin, 90 mm length and 30 mm width. Nominal axial layout: shafts span Z = −10 to 20 mm, plate −10 to −5 mm, gears 0 to 10 mm; intended plate-to-gear gap 5 mm. The screenshot labels “Plate minimum X/Y” show positive 15 values; these may be directed sketch distances rather than signed coordinates. Verify actual coordinates and clarify labels in Chapter 4.
 
+### Analytical performance and backlash controls
+Added spreadsheet-driven mechanical performance estimates using assumed efficiency and a mesh backlash allowance. For a 90% illustrative efficiency at the nominal operating point, predicted output torque is 0.90 N·m, useful output power 28.27 W and power loss 3.14 W. The learner confirmed the output-torque calculation changed to 0.80 N·m at 80% efficiency.
+
+Initial FCGear properties indicated zero backlash and a 0.25 radial clearance coefficient. The selected gear features (DrivingGear001 and DrivenGear) were assigned an intended equal split of the illustrative 0.15 mm mesh backlash allowance, with each gear receiving 0.075 mm. The learner reported the values responded to spreadsheet parameter changes. The sensitivity test and spreadsheet unit-label correction are described below; this is not a measurement of actual mechanical backlash.
+
 ### CAD evidence
 ![Isometric assembly](images/01-Isometric_assembly.png)
 ![Top view](images/02-Topview.png)
@@ -57,14 +62,22 @@ Four committed screenshots were retrieved and visually inspected: they show the 
 | Speed ratio and direction | Compare input and output angular displacement in CAD with predictions | +360° input → −180° output relative to initial phase; within 0.1° of predicted displacement at selected positions | Coupled rotation reported; numerical angular verification pending |
 | Mesh and clearance | Inspect tooth phase and check unintended solid overlap at sampled positions | No unintended positive-volume interference above CAD numerical tolerance at sampled positions; document sampling and tolerance | Pending CAD |
 | Ideal torque and power | Check analytical relationships and units | Ideal input and output power agree before rounding | Pass (analytical only): 10π W on each shaft |
-| Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Pending |
-| Efficiency losses | Identify loss mechanisms and distinguish estimates from measured efficiency | Identify relevant loss mechanisms and label assumptions; no claim of measured efficiency | Pending |
+| Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Partial: parameter sensitivity verified numerically, unit correction and independent geometric verification pending |
+| Efficiency losses | Identify loss mechanisms and distinguish estimates from measured efficiency | Identify relevant loss mechanisms and label assumptions; no claim of measured efficiency | Analytical estimate and selected spreadsheet response checked; physical measurement not performed |
 
 ### Preliminary parametric experiments
 | Input change | Predicted geometry | Learner-reported result |
 | --- | --- | --- |
 | Plate margin factor 7.5 → 10 at module 2 mm | Plate 90 × 30 → 100 × 40 mm; center distance unchanged at 60 mm | Plate grew; gear and shaft positions unchanged; coupled rotation preserved |
 | Module 2 → 3 mm with margin factor restored to 7.5 | Pitch diameters 60/120 mm; center distance 90 mm; plate 135 × 45 mm; ratio unchanged | Both gears grew; learner reported correct overall behavior |
+
+### Backlash sensitivity experiment
+| Total mesh allowance (mm) | Predicted angular backlash input/output (°) | Nominal tip clearance (mm) | Result |
+| --- | --- | --- | --- |
+| 0.15 | 0.429718 / 0.214859 | 0.50 | Baseline calculation magnitude observed |
+| 0.30 | 0.859437 / 0.429718 | 0.50 | Angular calculation magnitudes doubled; tip clearance unchanged |
+
+Two screenshots supplied in chat were reviewed. The radian and degree rows incorrectly showed length units because the backlash cell used mm whereas the diameter cells held scalar millimetre magnitudes. Corrective formulas are documented in [calculations.md](calculations.md); corrected display has not yet been confirmed. The reported gear-parameter response is preliminary; exact individual property values, rotation after this particular change and actual tooth-flank clearance have not been independently verified.
 
 Preliminary functional tests passed based on learner observations. Exact dimensions, updated gear-joint radii and numerical motion were not independently measured. The committed spreadsheet screenshot shows nominal module 2 and margin factor 7.5 restored.
 
