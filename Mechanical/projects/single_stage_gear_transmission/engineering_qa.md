@@ -297,6 +297,13 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct distinction. Circumferential backlash is measured along the operating pitch circle, with the mating gear held stationary; radial clearance concerns the tooth tip and opposing root. These are geometric quantities, not measured results for M15.
 
+## *Two hypothetical transmissions have efficiencies of 98% (A) and 90% (B), and output-referred angular backlash of 3° (A) and 0.1° (B). Which is more energy efficient? Which is preferable for minimizing reversal-related positioning error?*
+
+> "1. Transmission A
+> 2. Transmission B, because it has a lower backlash"
+
+**Verification:** Correct after targeted instruction. A converts a larger fraction of input shaft power into useful output shaft power at the stated conditions; B offers lower angular lost motion. The preference for B is limited to the stated positioning criterion and is not an overall motor or transmission selection.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
