@@ -83,8 +83,20 @@ Preliminary functional tests passed based on learner observations. Exact dimensi
 
 The numerical CAD acceptance tolerances above are proposed educational checks, not manufacturing tolerances or industry standards. A sampled interference check is not proof of continuous collision-free operation.
 
+### Preliminary structural FEM investigation
+The project scope was expanded to investigate failure mechanisms using the free FreeCAD FEM workbench and CalculiX. A single driving gear was exported to a separate analysis document; a reference elastic steel model, fixed bore, distributed single-flank load and Gmsh mesh were used for an illustrative static test. An initial 1 mm mesh run was reported to be slow; the 2 mm mesh configuration completed. Material-input prerequisites were resolved before the run.
+
+| Baseline result | Value |
+| --- | --- |
+| Maximum Von Mises stress | 42.13013 MPa |
+| Maximum displacement | 0.00094648 mm (learner-reported UI result) |
+| Peak node coordinates | (3.54182, 1.85889, 10.0) mm |
+| Nominal radial position of hotspot | 4.0 mm, consistent with the fixed bore edge |
+
+The stress ranges were verified against copied Python results. The peak location suggests boundary-condition sensitivity, not necessarily tooth bending failure. Mesh convergence, actual load direction, root-region stress, and physical material/load validation are pending. See [calculations.md](calculations.md) for the complete stress ranges, modeling assumptions, and data-transcription correction. The native FEM file and result screenshots have not yet been confirmed in the repository.
+
 ## 9. Limitations and improvements
-CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance.
+CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analysis is a separate, simplified load model; its peak stress is not a demonstrated safety factor or allowable torque.
 
 ## 10. Demonstrated competencies
 Instructional assessments have demonstrated torque and mechanical power calculations, ideal gear speed–torque relationships, gear ratio selection from speed requirements, angular displacement, standard spur gear diameter calculations, center distance, nominal CAD positioning, angular speed conversion, mesh force analysis, work and energy, motor operating point calculations and requirements-based candidate screening. See [engineering Q&A](engineering_qa.md) for selected verified learner responses. CAD implementation additionally demonstrates spreadsheet-driven geometry, parametric interfaces, joint-based assembly, and preliminary dependency testing. Quantitative verification remains pending.
