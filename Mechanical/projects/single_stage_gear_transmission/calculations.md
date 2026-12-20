@@ -108,7 +108,16 @@ Results calculated without intermediate rounding; independently rounded table en
 The learner confirmed the spreadsheet output-torque cell (B36) changed to 0.80 N·m after setting the assumed efficiency (B31) to 0.80. This agrees with the expected analytical response; the other dependent cell values were not individually confirmed. Kinematic CAD motion alone cannot establish transmission efficiency. No physical loss, load capacity or actual motor performance has been verified.
 
 ### 8.2 Backlash and clearance
-Pending. Geometric clearance and measured physical backlash must be distinguished from assumed efficiency.
+An illustrative total circumferential backlash jₜ = 0.15 mm is assumed for the pair, not specified by a manufacturer or measured. At the nominal center distance the operating pitch radii are 20 mm and 40 mm. With the other gear fixed, angular lost motion referred to each shaft is θ_b = jₜ/r (radians), and θ_deg = θ_b × 180/π.
+
+| Shaft | Pitch radius (mm) | Assumed pair backlash (mm) | Angular backlash (rad) | Angular backlash (°) |
+| --- | --- | --- | --- | --- |
+| Input | 20 | 0.15 | 0.0075 | 0.429718 |
+| Output | 40 | 0.15 | 0.00375 | 0.214859 |
+
+Independent check: the input-referred angle is twice the output-referred angle. The 0.15 mm is total mesh backlash, not a per-gear tooth-thickness allowance.
+
+For nominal, unshifted full-depth geometry, theoretical radial tip-to-root clearance for gear A or B is c₁ = a − (dₐ₁ + d_f₂)/2 = 60 − (44 + 75)/2 = 0.50 mm; c₂ = a − (dₐ₂ + d_f₁)/2 = 60 − (84 + 35)/2 = 0.50 mm. Equivalently, c = 0.25m = 0.50 mm. These values describe radial envelope clearance, not proof of adequate tooth-flank clearance throughout rotation. Actual FCGear parameters, CAD geometry and backlash have yet to be checked. The constrained gear joint cannot demonstrate physical backlash or efficiency.
 
 ## 9. Calculation verification
 Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
@@ -117,6 +126,7 @@ Gear ratio, integer tooth count, all six diameters and center distance and both 
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
 - [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
+- [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/)
 - [Jönköping University — Applied Mechanics: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html)
 - [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)
 
