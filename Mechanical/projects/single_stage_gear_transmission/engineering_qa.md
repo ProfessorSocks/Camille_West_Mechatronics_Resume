@@ -304,6 +304,32 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct after targeted instruction. A converts a larger fraction of input shaft power into useful output shaft power at the stated conditions; B offers lower angular lost motion. The preference for B is limited to the stated positioning criterion and is not an overall motor or transmission selection.
 
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.2.2 — Circumferential and angular backlash*
+
+## *A tooth space is 3.25 mm wide, and its mating tooth is 3.10 mm thick. Calculate the circumferential backlash.*
+
+> "J.t = 0.15"
+
+**Verification:** Correct independently. jₜ = 3.25 − 3.10 = 0.15 mm, measured along the operating pitch circle.
+
+## *The M15 driven gear has a 40 mm pitch radius. Assume 0.15 mm circumferential backlash. Calculate its angular backlash in radians and degrees.*
+
+> "Ang.b.rad = 0.00375 ; Ang.b.degree = 0.215"
+
+**Verification:** Correct independently. θ_b = 0.15/40 = 0.00375 rad ≈ 0.214859°. This is an analytical estimate for an assumed clearance, not a measured CAD or physical value.
+
+## *Using the same 0.15 mm circumferential backlash, calculate the angular backlash of the 20 mm pitch-radius driving gear.*
+
+> "Ang.b.rad = 0.0075 ; Ang.b.degree = 0.430"
+
+**Verification:** Correct independently. θ_b = 0.15/20 = 0.0075 rad ≈ 0.429718°.
+
+## *Which M15 gear experiences greater angular backlash, and why?*
+
+> "The driving gear because it's angular backlash is 0.430 degrees while the driven gear's is 0.215 degree which is less."
+
+**Verification:** Correct comparison. For the same circumferential backlash, the smaller pitch radius yields greater angular backlash (θ_b = jₜ/r). Values are referred to the respective shaft with the other gear held fixed.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
