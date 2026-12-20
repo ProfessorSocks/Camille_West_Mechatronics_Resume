@@ -62,7 +62,7 @@ Four committed screenshots were retrieved and visually inspected: they show the 
 | Speed ratio and direction | Compare input and output angular displacement in CAD with predictions | +360° input → −180° output relative to initial phase; within 0.1° of predicted displacement at selected positions | Coupled rotation reported; numerical angular verification pending |
 | Mesh and clearance | Inspect tooth phase and check unintended solid overlap at sampled positions | No unintended positive-volume interference above CAD numerical tolerance at sampled positions; document sampling and tolerance | Pending CAD |
 | Ideal torque and power | Check analytical relationships and units | Ideal input and output power agree before rounding | Pass (analytical only): 10π W on each shaft |
-| Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Partial: parameter sensitivity verified numerically, unit correction and independent geometric verification pending |
+| Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Partial: parameter sensitivity verified numerically; learner confirmed unit correction; independent geometric verification pending |
 | Efficiency losses | Identify loss mechanisms and distinguish estimates from measured efficiency | Identify relevant loss mechanisms and label assumptions; no claim of measured efficiency | Analytical estimate and selected spreadsheet response checked; physical measurement not performed |
 
 ### Preliminary parametric experiments
@@ -77,7 +77,7 @@ Four committed screenshots were retrieved and visually inspected: they show the 
 | 0.15 | 0.429718 / 0.214859 | 0.50 | Baseline calculation magnitude observed |
 | 0.30 | 0.859437 / 0.429718 | 0.50 | Angular calculation magnitudes doubled; tip clearance unchanged |
 
-Two screenshots supplied in chat were reviewed. The radian and degree rows incorrectly showed length units because the backlash cell used mm whereas the diameter cells held scalar millimetre magnitudes. Corrective formulas are documented in [calculations.md](calculations.md); corrected display has not yet been confirmed. The reported gear-parameter response is preliminary; exact individual property values, rotation after this particular change and actual tooth-flank clearance have not been independently verified.
+Two screenshots supplied in chat were reviewed. The radian and degree rows incorrectly showed length units because the backlash cell used mm whereas the diameter cells held scalar millimetre magnitudes. Corrective formulas are documented in [calculations.md](calculations.md); the learner subsequently confirmed the unit correction worked. No corrected screenshot was supplied. The reported gear-parameter response is preliminary; exact individual property values, rotation after this particular change and actual tooth-flank clearance have not been independently verified.
 
 Preliminary functional tests passed based on learner observations. Exact dimensions, updated gear-joint radii and numerical motion were not independently measured. The committed spreadsheet screenshot shows nominal module 2 and margin factor 7.5 restored.
 
