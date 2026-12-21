@@ -1,7 +1,7 @@
 # M15 — Single-stage gear transmission
 
 **Field:** Mechanical engineering | **Level:** Foundational  
-**Status:** In progress — parametric CAD assembly and preliminary functional testing complete; quantitative verification pending.
+**Status:** In progress — parametric CAD assembly and preliminary motion testing complete; exploratory structural FEM and corrected shaft displacement check completed. Quantitative verification and strength assessment pending.
 
 ## 1. Project summary
 Design and analyze a single-stage external spur-gear transmission in FreeCAD. The project will connect gear geometry with rotational speed, torque and mechanical power.
@@ -29,7 +29,7 @@ Design and analyze a single-stage external spur-gear transmission in FreeCAD. Th
 The numerical inputs are instructional design assumptions, not specifications of a selected physical motor. The implemented educational design uses 10 mm face width, 8 mm nominal shaft and bore diameter, 30 mm shafts, and a 90 × 30 × 5 mm support plate. Physical fit, backlash and retention remain unvalidated.
 
 ## 4. Tools and methods
-FreeCAD 1.0.2 on Windows; FCGear 1.4.0 for involute gears, Spreadsheet for master parameters, Part for shafts, Part Design for the support plate, and native Assembly for joint-based kinematics. Spreadsheet aliases and expressions drive geometry.
+FreeCAD 1.0.2 on Windows; FCGear 1.4.0 for involute gears, Spreadsheet for master parameters, Part for shafts, Part Design for the support plate, and native Assembly for joint-based kinematics. Spreadsheet aliases and expressions drive geometry. FreeCAD FEM, Gmsh and CalculiX are used for separate exploratory static structural analyses.
 
 ## 5. Engineering design
 Selected a 20-tooth driving gear and derived a 40-tooth driven gear from the 2:1 speed reduction requirement. Module 2 mm and matching 20° reference pressure angles provide a conventional, readily inspectable educational gear pair. Nominal pitch/outside/root diameters are 40/44/35 mm and 80/84/75 mm respectively. Gear centers lie at (0, 0) and (60, 0) mm with parallel Z axes. Initial tooth phase must be set during assembly.
@@ -84,22 +84,60 @@ Preliminary functional tests passed based on learner observations. Exact dimensi
 The numerical CAD acceptance tolerances above are proposed educational checks, not manufacturing tolerances or industry standards. A sampled interference check is not proof of continuous collision-free operation.
 
 ### Preliminary structural FEM investigation
-The project scope was expanded to investigate failure mechanisms using the free FreeCAD FEM workbench and CalculiX. A single driving gear was exported to a separate analysis document; a reference elastic steel model, fixed bore, distributed single-flank load and Gmsh mesh were used for an illustrative static test. An initial 1 mm mesh run was reported to be slow; the 2 mm mesh configuration completed. Material-input prerequisites were resolved before the run.
+The project scope was expanded to investigate failure mechanisms using the free FreeCAD FEM workbench and CalculiX. A single driving gear was exported to a separate analysis document; a reference elastic steel model, intended fixed cylindrical bore, distributed single-flank load and Gmsh mesh were used for an illustrative static test. Subsequent diagnostics identified that only a bore edge was fixed, rather than the intended full bore surface. An initial 1 mm mesh run was reported to be slow; the 2 mm mesh configuration completed. Material-input prerequisites were resolved before the run.
 
-| Baseline result | Value |
+| Pre-correction, edge-supported baseline result | Value |
 | --- | --- |
 | Maximum Von Mises stress | 42.13013 MPa |
 | Maximum displacement | 0.00094648 mm (learner-reported UI result) |
 | Peak node coordinates | (3.54182, 1.85889, 10.0) mm |
 | Nominal radial position of hotspot | 4.0 mm, consistent with the fixed bore edge |
 
-The stress ranges were verified against copied Python results. The peak location suggests boundary-condition sensitivity, not necessarily tooth bending failure. Mesh convergence, actual load direction, root-region stress, and physical material/load validation are pending. See [calculations.md](calculations.md) for the complete stress ranges, modeling assumptions, and data-transcription correction. The native FEM file and result screenshots have not yet been confirmed in the repository.
+The stress ranges were verified against copied Python results. The peak location suggests boundary-condition sensitivity, not necessarily tooth bending failure. Mesh convergence, actual load direction, root-region stress, and physical material/load validation are pending. See [calculations.md](calculations.md) for the complete stress ranges, modeling assumptions, and data-transcription correction. The earlier results are retained for traceability, not a final tooth strength assessment.
 
-### Exploratory material sensitivity
+### Exploratory material sensitivity (pre-correction)
 The learner independently reran the preliminary single-gear FEM with PLA-generic, obtaining a maximum von Mises stress of 40.67934 MPa, 3.44% lower than the reference steel result (42.13013 MPa). The reported peak node and maximum mesh-size setting remained unchanged, and both result objects report 111,943 nodes. Extracted elastic moduli (steel 210 GPa, PLA 3.64 GPa) and maximum displacements (steel 0.946477 µm, PLA 55.554140 µm) provide a numerical displacement ratio of 58.70 versus the inverse-modulus estimate of 57.69. The PLA preset lists inconsistent conventional tensile/yield strengths; these must not be treated as design allowables. Identical mesh topology, loading, boundary conditions, root-region stress and mesh convergence remain to be established. This is an exploratory numerical comparison, not a validated material-selection or strength result. See [calculations.md](calculations.md#84-exploratory-material-comparison--pla-generic).
 
+### Gear boundary-condition correction
+
+Inspection of exaggerated deformation prompted a diagnostic of both gear analyses. Both fixed constraints referenced Edge246. The maximum displacement within the sampled bore-node region was 0.00032043 mm for steel and 0.01873830 mm for PLA, confirming that the surrounding bore region was not fixed as intended. The learner corrected the constraints to the cylindrical bore surface. Verification of the corrected bore constraint and fresh solver results for both materials are pending; earlier results must not be attributed to the corrected models.
+
+### Driving shaft — combined bending and torsion
+
+A separate 8 mm diameter, 30 mm long solid shaft cantilever model was analyzed under a 26.6 N transverse end force and 0.5 N·m axial torque. The initial solver output showed nonphysical displacement of approximately 4.06 × 10¹¹ mm due to missing fixed-end support. That run was rejected, the full opposite end face was fixed and the analysis was repeated. The repaired model has zero displacement at all 77 sampled fixed-end nodes.
+
+| Verification quantity | Result |
+| --- | ---: |
+| Corrected maximum physical displacement | 0.00762863 mm (7.62863 µm) |
+| Combined hand-calculated bending/torsion tip displacement (assumed steel E = 210 GPa, ν = 0.30) | 0.00751723 mm |
+| Difference relative to simplified prediction | +1.48% |
+| Physical result nodes | 1,860 |
+| Peak displacement position | Approximately (0, −4, 30) mm |
+| Corrected stress extrema | Pending extraction |
+| Material settings / actual mesh settings / convergence | Pending verification |
+
+The deformation magnitude and location are consistent with the simplified analytical prediction. The nominal hand-calculated combined bending/torsion equivalent stress is 18.06 MPa, not an extracted FEM maximum. No actual bearing-support configuration, validated load capacity or physical material strength is established. Detailed calculations, incorrect-run diagnostics and limitations are in [calculations.md](calculations.md#86-driving-shaft--combined-bending-and-torsion-chapter-43).
+
+### FEM evidence and revision status
+
+The repository contains the following native model and image files from commit [95dbb70](https://github.com/ProfessorSocks/Camille_West_Mechatronics_Resume/commit/95dbb70ab85ccd6591d61b5f8628caf49b3f671d). Their presence has been confirmed; the precise saved model revisions, image contents and displayed deformation scale have not been independently verified against the corrected runs.
+
+- [driving_gear_bending.FCStd](FEM/driving_gear_bending.FCStd) — driving-gear structural analysis.
+- [driving_gear_bending.FCSt.FCStd](FEM/driving_gear_bending.FCSt.FCStd) — additional gear model revision; confirm which is authoritative.
+- [DrivingShaftStress1.FCStd](FEM/DrivingShaftStress1.FCStd) — shaft structural analysis.
+- [DrivingGear001 STEP geometry](cad/single_stage_gear_transmission_test-DrivingGear001.step) — component export.
+- [Tooth-bending evidence](images/FEM_Tooth_Bending/): [Before](images/FEM_Tooth_Bending/Before.png), [deformation image 1](images/FEM_Tooth_Bending/tooth_bending_Factor_106.png), [deformation image 2](images/FEM_Tooth_Bending/tooth_bending_Factor_56.2.png).
+
+### Next verification milestones
+
+1. Confirm the authoritative gear FEM file, corrected bore boundary conditions and current shaft file revision; retain the previous runs only as clearly identified exploratory evidence.
+2. Extract fresh gear and shaft stress extrema, maximum displacement, stress hotspot locations, material properties, physical node counts and mesh settings. Record the load and support references for each run.
+3. Save screenshots of the corrected support/load setup, von Mises stress field (legend and units visible), and deformed/undeformed comparison (display magnification explicitly identified). Suggested shaft evidence folder: `images/FEM_Shaft_Stress/`.
+4. Perform a controlled mesh refinement study; distinguish localized fixed-support concentrations from representative tooth-root or shaft stress.
+5. Evaluate remaining relevant failure mechanisms, including surface contact/pitting and fatigue, separately from linear static bending simulations. Complete dimensional checks, sampled interference checks and technical drawings before closing the project.
+
 ## 9. Limitations and improvements
-CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analysis is a separate, simplified load model; its peak stress is not a demonstrated safety factor or allowable torque.
+CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analyses are separate, simplified load models; peak stress is not a demonstrated safety factor or allowable torque. The corrected shaft displacement is numerical evidence only. No contact fatigue, material fatigue, validated bearing-support model or mesh convergence study has been completed.
 
 ## 10. Demonstrated competencies
 Instructional assessments have demonstrated torque and mechanical power calculations, ideal gear speed–torque relationships, gear ratio selection from speed requirements, angular displacement, standard spur gear diameter calculations, center distance, nominal CAD positioning, angular speed conversion, mesh force analysis, work and energy, motor operating point calculations and requirements-based candidate screening. See [engineering Q&A](engineering_qa.md) for selected verified learner responses. CAD implementation additionally demonstrates spreadsheet-driven geometry, parametric interfaces, joint-based assembly, and preliminary dependency testing. Quantitative verification remains pending.
@@ -109,12 +147,13 @@ Instructional assessments have demonstrated torque and mechanical power calculat
 | --- | --- |
 | [calculations.md](calculations.md) | Engineering analysis and assumptions |
 | [engineering_qa.md](engineering_qa.md) | Selected verified learner responses; supplemental evidence of analytical understanding |
-| [cad/](cad/) | Native editable FreeCAD models |
+| [cad/](cad/) | Native editable FreeCAD design models |
+| [FEM/](FEM/) | Separate native FreeCAD structural analysis models; retain traceable run revisions |
 | [images/](images/) | Design and verification screenshots |
 | [exports/](exports/) | STEP and optional STL exports |
 | [drawings/](drawings/) | Dimensioned technical drawings |
 
-Native CAD is the authoritative design source; exports and drawings should match its revision. Personal notes and Anki materials are maintained separately.
+Native CAD is the authoritative design source; exports and drawings should match its revision. Multiple similarly named FEM models and tracked FreeCAD backups (.FCBak) are present; confirm the current authoritative model before cleaning up or archiving older files. Personal notes and Anki materials are maintained separately.
 
 ## 12. References
 - [FreeCAD official documentation](https://wiki.freecad.org/)
@@ -123,5 +162,9 @@ Native CAD is the authoritative design source; exports and drawings should match
 
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
 - [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
+
+- [FreeCAD — FEM fixed constraint](https://wiki.freecad.org/FEM_ConstraintFixed)
+- [Jönköping University — Beam theory](https://mechanics.ju.se/SolidMechanics/BeamTheory.html)
+- [Jönköping University — Torsion](https://mechanics.ju.se/SolidMechanics/Torsion.html)
 
 Further technical references will be added as they are used.
