@@ -277,6 +277,85 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct independently. The predicted output torque decreases from 0.90 N·m to 0.80 N·m. The output speed remains 300 rpm with input speed and reduction ratio held constant. These are efficiency-adjusted analytical estimates, not measured performance.
 
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.2.1 — Backlash and clearance*
+
+## *Why can eliminating all backlash be undesirable?*
+
+> "Eliminating all the backlash is undesirable because of imperfections. Too little backlash can cause binding, Insufficient lubrication clearance, increased wear, and potential interference."
+
+**Verification:** Correct for conventional spur gear pairs. Manufacturing and assembly deviations and thermal expansion can require an allowance for running clearance. The learner recognizes the tradeoff between backlash and reliable meshing.
+
+## *A robotic arm changes direction frequently. Would excessive backlash primarily affect its positioning accuracy or its geometric gear ratio?*
+
+> "Excessive backlash would cause reduced positioning accuracy, delayed reversal response, noise and impact loading, and excessive mechanical play. So it would affect its accuracy. But it wouldn't affect its gear ratio."
+
+**Verification:** Correct. Excessive backlash can cause lost motion on reversal and degrade positional repeatability. The tooth-count ratio is unchanged after contact is re-established.
+
+## *What is the difference between backlash and radial clearance?*
+
+> "Backlash is the distance between mating gear tooth flanks. Radial clearance is the space between a gear's tooth tip and the mating gear's tooth root"
+
+**Verification:** Correct distinction. Circumferential backlash is measured along the operating pitch circle, with the mating gear held stationary; radial clearance concerns the tooth tip and opposing root. These are geometric quantities, not measured results for M15.
+
+## *Two hypothetical transmissions have efficiencies of 98% (A) and 90% (B), and output-referred angular backlash of 3° (A) and 0.1° (B). Which is more energy efficient? Which is preferable for minimizing reversal-related positioning error?*
+
+> "1. Transmission A
+> 2. Transmission B, because it has a lower backlash"
+
+**Verification:** Correct after targeted instruction. A converts a larger fraction of input shaft power into useful output shaft power at the stated conditions; B offers lower angular lost motion. The preference for B is limited to the stated positioning criterion and is not an overall motor or transmission selection.
+
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.2.2 — Circumferential and angular backlash*
+
+## *A tooth space is 3.25 mm wide, and its mating tooth is 3.10 mm thick. Calculate the circumferential backlash.*
+
+> "J.t = 0.15"
+
+**Verification:** Correct independently. jₜ = 3.25 − 3.10 = 0.15 mm, measured along the operating pitch circle.
+
+## *The M15 driven gear has a 40 mm pitch radius. Assume 0.15 mm circumferential backlash. Calculate its angular backlash in radians and degrees.*
+
+> "Ang.b.rad = 0.00375 ; Ang.b.degree = 0.215"
+
+**Verification:** Correct independently. θ_b = 0.15/40 = 0.00375 rad ≈ 0.214859°. This is an analytical estimate for an assumed clearance, not a measured CAD or physical value.
+
+## *Using the same 0.15 mm circumferential backlash, calculate the angular backlash of the 20 mm pitch-radius driving gear.*
+
+> "Ang.b.rad = 0.0075 ; Ang.b.degree = 0.430"
+
+**Verification:** Correct independently. θ_b = 0.15/20 = 0.0075 rad ≈ 0.429718°.
+
+## *Which M15 gear experiences greater angular backlash, and why?*
+
+> "The driving gear because it's angular backlash is 0.430 degrees while the driven gear's is 0.215 degree which is less."
+
+**Verification:** Correct comparison. For the same circumferential backlash, the smaller pitch radius yields greater angular backlash (θ_b = jₜ/r). Values are referred to the respective shaft with the other gear held fixed.
+
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.3 — Failure modes and design limits*
+
+## *During the backlash experiment, doubling the circumferential backlash doubled the calculated angular backlash. Why did radial clearance remain unchanged?*
+
+> "radial clearance is calculated from C = a - ((d.a1 + d.f2)/2). it has nothing to do with backlash"
+
+**Verification:** Correct reasoning for the controlled test: c = a − (dₐ₁ + d_f₂)/2, and changing only the individual tooth-thickness allowances leaves these three parameters unchanged. In general an adjustment to center distance or profile geometry can affect both backlash and radial clearance, so they are not universally independent.
+
+## *Using the Lewis equation, calculate estimated bending stress if M15's face width increases from 10 to 20 mm while all other variables stay constant.*
+
+> "Bending stress.2 = 2.08 MPa, it shrinks proportionally. if Y = 0.15 or halves it doubles (8.333). if M doubles or M = 4 it shrinks to 2.08. if F.t doubles it doubles"
+
+**Verification:** Correct independently. With Fₜ = 25 N, b = 20 mm, m = 2 mm and illustrative Y = 0.30, σ_b = 25/(20 × 2 × 0.30) ≈ 2.0833 MPa. Additional sensitivity comparisons are correct relative to the original 10 mm face width baseline (4.1667 MPa), varying one parameter at a time. The learner went beyond the prompt to identify inverse dependence on b, m and Y and direct dependence on Fₜ. In an actual design a module change also changes the pitch radius and, for fixed shaft torque, the tangential force. Y is not a validated M15 form factor; no material strength rating follows.
+
+## *If small pits develop on the gear tooth contact surface rather than the tooth root, which failure mode is occurring?*
+
+> "Pitting"
+
+**Verification:** Correct. Pitting is a contact-fatigue damage mode.
+
+## *Why is successful FreeCAD assembly rotation insufficient evidence that the gears can withstand the specified input torque?*
+
+> "Because it is kinematically modelled right now. it has no input or output torque or load or friction."
+
+**Verification:** Correct for the particular joint-driven kinematic model. Spreadsheet torque values are analytical inputs rather than applied mechanical loads. A distinct structural/load model, appropriate material assumptions and verification are needed to estimate stress and deformation.
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
@@ -286,3 +365,7 @@ Additional Lesson 1.4 references: [Carnegie Mellon University — Introduction t
 Additional Lesson 4.1 references: [OpenStax — Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy); [FreeCAD — Getting started with the Assembly Workbench](https://freecad.github.io/Website/news/tutorial-getting-started-with-the-assembly-workbench/).
 
 [Additional reference — Jönköping University: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html).
+
+Additional Lesson 4.2 reference: [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/).
+
+Additional Lesson 4.3 reference: [Jönköping University — Applied Mechanics: Gear strength](https://mechanics.ju.se/MachineElements/gear-strength.html).

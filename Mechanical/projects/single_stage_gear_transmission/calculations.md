@@ -108,7 +108,77 @@ Results calculated without intermediate rounding; independently rounded table en
 The learner confirmed the spreadsheet output-torque cell (B36) changed to 0.80 N·m after setting the assumed efficiency (B31) to 0.80. This agrees with the expected analytical response; the other dependent cell values were not individually confirmed. Kinematic CAD motion alone cannot establish transmission efficiency. No physical loss, load capacity or actual motor performance has been verified.
 
 ### 8.2 Backlash and clearance
-Pending. Geometric clearance and measured physical backlash must be distinguished from assumed efficiency.
+An illustrative total circumferential backlash jₜ = 0.15 mm is assumed for the pair, not specified by a manufacturer or measured. At the nominal center distance the operating pitch radii are 20 mm and 40 mm. With the other gear fixed, angular lost motion referred to each shaft is θ_b = jₜ/r (radians), and θ_deg = θ_b × 180/π.
+
+| Shaft | Pitch radius (mm) | Assumed pair backlash (mm) | Angular backlash (rad) | Angular backlash (°) |
+| --- | --- | --- | --- | --- |
+| Input | 20 | 0.15 | 0.0075 | 0.429718 |
+| Output | 40 | 0.15 | 0.00375 | 0.214859 |
+
+Independent check: the input-referred angle is twice the output-referred angle. The 0.15 mm is total mesh backlash, not a per-gear tooth-thickness allowance.
+
+For nominal, unshifted full-depth geometry, theoretical radial tip-to-root clearance for gear A or B is c₁ = a − (dₐ₁ + d_f₂)/2 = 60 − (44 + 75)/2 = 0.50 mm; c₂ = a − (dₐ₂ + d_f₁)/2 = 60 − (84 + 35)/2 = 0.50 mm. Equivalently, c = 0.25m = 0.50 mm. These values describe radial envelope clearance, not proof of adequate tooth-flank clearance throughout rotation. The initial FCGear property report confirmed clearance = 0.25, profile shift = 0, head = 0, reversed_backlash = false and initial backlash = 0 mm for the 20- and 40-tooth gear features. The learner identified DrivingGear001 and DrivenGear as the intended components after removing the extra driving gear. The proposed CAD implementation splits the total mesh allowance equally (backlash property = MeshBacklash/2); the learner reported that the linked values responded to the parameter change. This split is a design assumption, not a manufacturing tolerance or measured mesh backlash.
+
+#### 8.2.1 Controlled backlash sensitivity check (Lesson 4.2.3)
+
+| Total mesh allowance (mm) | Individual gear allowance (mm, intended) | Input-referred angular backlash (rad) | Input (°) | Output-referred angular backlash (rad) | Output (°) | Nominal radial clearance, each (mm) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.15 | 0.075 | 0.0075 | 0.429718 | 0.00375 | 0.214859 | 0.50 |
+| 0.30 | 0.15 | 0.0150 | 0.859437 | 0.00750 | 0.429718 | 0.50 |
+
+Two learner-provided spreadsheet screenshots show B42 at 0.15 mm and 0.30 mm, doubled angular calculation magnitudes and unchanged B47/B48 at 0.50. The initial screenshots expose a dimensional inconsistency: B43/B45 display length units (µm) and B44/B46 display mm, because the backlash input has length units while the existing diameter cells are scalar millimetre magnitudes. The original displayed numbers were not valid angular quantities. Correction implemented: normalize B42 by 1 mm before dividing by the scalar pitch radius (B43 = (B42/(1 mm))/(B8/2); B45 = (B42/(1 mm))/(B9/2)); convert dimensionless radians to numerical degrees in B44/B46 by multiplying by 180/π. The radial clearance calculations were assigned length units by multiplying their scalar results by 1 mm. The learner confirmed the correction worked and the nominal 0.15 mm setting was restored by the correction script; corrected screenshots, exact CAD contact clearance and gear-joint motion after the backlash change have not been independently checked.
+
+Quantitative CAD contact/free-play measurement, interference sampling and physical validation remain pending. The constrained gear joint cannot demonstrate physical backlash or efficiency.
+
+### 8.3 Preliminary tooth-bending FEM analysis (Lesson 4.3.3)
+The driving gear was exported as an isolated STEP geometry and analyzed separately from the kinematic assembly in FreeCAD 1.0.2 with Gmsh and CalculiX. The reference steel model uses illustrative elastic properties E = 210,000 MPa, ν = 0.30 and ρ = 7,850 kg/m³. Intended boundary conditions: fixed cylindrical bore and a 26.60 N distributed resultant load on one tooth flank, using an approximate normal direction. Nominal resultant from ideal mesh forces is 25/cos(20°) ≈ 26.60 N. Exact material, load reference, direction and element order must still be inspected in the saved FEM model; no physical material or contact model is represented.
+
+Lewis nominal bending estimate with illustrative Y = 0.30: σ_b = Fₜ/(bmY) = 25/(10 × 2 × 0.30) = 4.1667 MPa. Doubling the face width with all other variables fixed gives 2.0833 MPa. This is an instructional sizing estimate, not a validated tooth strength rating.
+
+**Run 1 — learner-reported solver result and Python extraction**
+| Quantity | Minimum (MPa) | Maximum (MPa) |
+| --- | --- | --- |
+| Von Mises | 0.00004835 | 42.13013 |
+| Maximum principal | −2.29671 | 25.05503 |
+| Intermediate principal | −2.53588 | 2.82365 |
+| Minimum principal | −24.15051 | 2.06544 |
+
+Mesh maximum element-size setting: 2.0 mm (actual local element sizes and element count not yet recorded). Maximum displacement reported from UI: 946.48 nm = 0.00094648 mm. Peak von Mises node 1460, coordinates (3.54182, 1.85889, 10.0) mm. Assuming the isolated gear center is at (0,0), radial position sqrt(x²+y²) ≈ 4.0000 mm, consistent with the nominal 8 mm bore edge at the top face, not the tooth root.
+
+The initial minimum principal reading was transcribed as −241 MPa, inconsistent with the reported maximum Von Mises and global maximum-principal range. Python extraction corrected it to −24.15051 MPa. The bore-edge hotspot could be influenced by the idealized fixed constraint and stress singularity; mesh sensitivity and the stress in the loaded root region must be investigated separately. Global maximum equivalent stress must not be directly equated to the Lewis nominal root bending estimate. No yield, fatigue, contact-pressure or physical load capacity claim is made.
+
+### 8.4 Exploratory material comparison — PLA-generic
+
+The learner independently repeated the static FEM experiment using the FreeCAD material preset PLA-generic. The following are learner-reported console results, compared with the reference steel baseline. Both runs report a 2.0 mm maximum mesh-size setting and identical peak node coordinates; both results now report 111,943 result nodes. Identical mesh topology, applied loads, and boundary conditions still require confirmation. Material cards and displacement were subsequently extracted from the document by Python.
+
+| Quantity | PLA-generic minimum (MPa) | PLA-generic maximum (MPa) |
+| --- | ---: | ---: |
+| Von Mises | 0.00005962 | 40.67934 |
+| Maximum principal | −2.84781 | 25.00590 |
+| Intermediate principal | −3.35711 | 3.77240 |
+| Minimum principal | −24.21078 | 2.69045 |
+
+Maximum equivalent stress was 1.45079 MPa (3.4436%) below the reference steel result (42.13013 MPa). Peak node 1460 remained at (3.54182, 1.85889, 10.0) mm. This is consistent with a bore-edge stress concentration, subject to the same location and mesh-sensitivity caveats as the baseline. Under otherwise identical force-controlled, homogeneous linear elastic conditions with fixed Poisson ratio and zero prescribed displacement, scaling Young's modulus scales displacement inversely but does not change the stress field. Different Poisson ratios may alter the stress distribution. Lower calculated stress alone does not imply greater strength, stiffness, or safety. A generic isotropic elastic PLA model does not capture print-direction anisotropy, creep, temperature dependence or failure. Material-specific allowable stress and validated load/model inputs would be necessary for any strength assessment.
+
+**Material properties and displacement — console extraction**
+
+| Property | CalculiX-Steel | PLA-Generic |
+| --- | ---: | ---: |
+| Young's modulus (GPa) | 210 | 3.64 |
+| Poisson ratio | 0.30 | 0.36 |
+| Density (kg/m³) | 7900 | 1240 |
+| Listed yield strength (MPa) | Not specified | 35.9 |
+| Listed ultimate tensile strength (MPa) | Not specified | 26.4 |
+| Maximum displacement (mm) | 0.0009464770693 | 0.05555413998 |
+| Result nodes | 111943 | 111943 |
+
+Unit conversion: 1 kg/(mm·s²) = 0.001 MPa; 1 kg/mm³ = 10⁹ kg/m³. Values are material-card data, not measured specimen properties. The two result objects, CCX_Results (PLA) and CCX_Results001 (steel), agree with the previously reported peak stresses. The steel preset density read from the actual document is 7900 kg/m³, rather than the illustrative 7850 kg/m³ assumed in the original setup.
+
+The inverse-modulus scaling estimate, holding geometry, applied force, and Poisson ratio constant, is E_steel/E_PLA = 210/3.64 = 57.6923. Predicted PLA maximum displacement from steel result = 0.0009464770693 × 57.6923 = 0.05460445 mm. Observed displacement ratio = 0.05555413998/0.0009464770693 = 58.6957. The computed PLA displacement exceeds the simplified estimate by 1.7392%; different Poisson ratios (0.30 and 0.36) could contribute. This is numerical consistency evidence, not experimental validation.
+
+The PLA-generic material card lists ultimate tensile strength below yield strength. This is inconsistent if both are conventional engineering stresses from the same tensile test, so the strength entries are unverified and must not be used as design allowables. The computed global peak exceeds the listed yield strength; a linear elastic model cannot predict post-yield deformation or fracture, and the bore-edge hotspot has not been shown to converge. No valid factor of safety is claimed. Steel strength is unspecified.
+
+References: [A. F. Bower, Applied Mechanics of Solids — Linear Elastic Materials](https://solidmechanics.org/Text/Chapter3_2/Chapter3_2.htm); [MIT — Mechanical properties definitions](https://web.mit.edu/course/3/3.11/www/pset03/Definitions.pdf).
 
 ## 9. Calculation verification
 Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
@@ -117,6 +187,9 @@ Gear ratio, integer tooth count, all six diameters and center distance and both 
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
 - [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html)
 - [Carnegie Mellon University — Introduction to Mechanisms: Gears](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)
+- [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/)
+- [Jönköping University — Applied Mechanics: Gear strength](https://mechanics.ju.se/MachineElements/gear-strength.html)
+- [Jönköping University — Applied Mechanics: Finite element analysis](https://mechanics.ju.se/SolidMechanics/FiniteElementAnalysis.html)
 - [Jönköping University — Applied Mechanics: Gear transmissions](https://mechanics.ju.se/MachineElements/transmissions.html)
 - [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)
 

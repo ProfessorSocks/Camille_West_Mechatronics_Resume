@@ -42,6 +42,11 @@ Implemented two parametric involute gears with concentric bores, two cylindrical
 
 Nominal geometry is controlled by the master spreadsheet. The plate margin factor is 7.5, giving a 15 mm margin, 90 mm length and 30 mm width. Nominal axial layout: shafts span Z = −10 to 20 mm, plate −10 to −5 mm, gears 0 to 10 mm; intended plate-to-gear gap 5 mm. The screenshot labels “Plate minimum X/Y” show positive 15 values; these may be directed sketch distances rather than signed coordinates. Verify actual coordinates and clarify labels in Chapter 4.
 
+### Analytical performance and backlash controls
+Added spreadsheet-driven mechanical performance estimates using assumed efficiency and a mesh backlash allowance. For a 90% illustrative efficiency at the nominal operating point, predicted output torque is 0.90 N·m, useful output power 28.27 W and power loss 3.14 W. The learner confirmed the output-torque calculation changed to 0.80 N·m at 80% efficiency.
+
+Initial FCGear properties indicated zero backlash and a 0.25 radial clearance coefficient. The selected gear features (DrivingGear001 and DrivenGear) were assigned an intended equal split of the illustrative 0.15 mm mesh backlash allowance, with each gear receiving 0.075 mm. The learner reported the values responded to spreadsheet parameter changes. The sensitivity test and spreadsheet unit-label correction are described below; this is not a measurement of actual mechanical backlash.
+
 ### CAD evidence
 ![Isometric assembly](images/01-Isometric_assembly.png)
 ![Top view](images/02-Topview.png)
@@ -57,8 +62,8 @@ Four committed screenshots were retrieved and visually inspected: they show the 
 | Speed ratio and direction | Compare input and output angular displacement in CAD with predictions | +360° input → −180° output relative to initial phase; within 0.1° of predicted displacement at selected positions | Coupled rotation reported; numerical angular verification pending |
 | Mesh and clearance | Inspect tooth phase and check unintended solid overlap at sampled positions | No unintended positive-volume interference above CAD numerical tolerance at sampled positions; document sampling and tolerance | Pending CAD |
 | Ideal torque and power | Check analytical relationships and units | Ideal input and output power agree before rounding | Pass (analytical only): 10π W on each shaft |
-| Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Pending |
-| Efficiency losses | Identify loss mechanisms and distinguish estimates from measured efficiency | Identify relevant loss mechanisms and label assumptions; no claim of measured efficiency | Pending |
+| Backlash | Document clearance assumptions and assess reversal behavior where supported | Report modeled clearance or explicitly state inability to quantify; do not infer physical backlash from ideal gear joint | Partial: parameter sensitivity verified numerically; learner confirmed unit correction; independent geometric verification pending |
+| Efficiency losses | Identify loss mechanisms and distinguish estimates from measured efficiency | Identify relevant loss mechanisms and label assumptions; no claim of measured efficiency | Analytical estimate and selected spreadsheet response checked; physical measurement not performed |
 
 ### Preliminary parametric experiments
 | Input change | Predicted geometry | Learner-reported result |
@@ -66,12 +71,35 @@ Four committed screenshots were retrieved and visually inspected: they show the 
 | Plate margin factor 7.5 → 10 at module 2 mm | Plate 90 × 30 → 100 × 40 mm; center distance unchanged at 60 mm | Plate grew; gear and shaft positions unchanged; coupled rotation preserved |
 | Module 2 → 3 mm with margin factor restored to 7.5 | Pitch diameters 60/120 mm; center distance 90 mm; plate 135 × 45 mm; ratio unchanged | Both gears grew; learner reported correct overall behavior |
 
+### Backlash sensitivity experiment
+| Total mesh allowance (mm) | Predicted angular backlash input/output (°) | Nominal tip clearance (mm) | Result |
+| --- | --- | --- | --- |
+| 0.15 | 0.429718 / 0.214859 | 0.50 | Baseline calculation magnitude observed |
+| 0.30 | 0.859437 / 0.429718 | 0.50 | Angular calculation magnitudes doubled; tip clearance unchanged |
+
+Two screenshots supplied in chat were reviewed. The radian and degree rows incorrectly showed length units because the backlash cell used mm whereas the diameter cells held scalar millimetre magnitudes. Corrective formulas are documented in [calculations.md](calculations.md); the learner subsequently confirmed the unit correction worked. No corrected screenshot was supplied. The reported gear-parameter response is preliminary; exact individual property values, rotation after this particular change and actual tooth-flank clearance have not been independently verified.
+
 Preliminary functional tests passed based on learner observations. Exact dimensions, updated gear-joint radii and numerical motion were not independently measured. The committed spreadsheet screenshot shows nominal module 2 and margin factor 7.5 restored.
 
 The numerical CAD acceptance tolerances above are proposed educational checks, not manufacturing tolerances or industry standards. A sampled interference check is not proof of continuous collision-free operation.
 
+### Preliminary structural FEM investigation
+The project scope was expanded to investigate failure mechanisms using the free FreeCAD FEM workbench and CalculiX. A single driving gear was exported to a separate analysis document; a reference elastic steel model, fixed bore, distributed single-flank load and Gmsh mesh were used for an illustrative static test. An initial 1 mm mesh run was reported to be slow; the 2 mm mesh configuration completed. Material-input prerequisites were resolved before the run.
+
+| Baseline result | Value |
+| --- | --- |
+| Maximum Von Mises stress | 42.13013 MPa |
+| Maximum displacement | 0.00094648 mm (learner-reported UI result) |
+| Peak node coordinates | (3.54182, 1.85889, 10.0) mm |
+| Nominal radial position of hotspot | 4.0 mm, consistent with the fixed bore edge |
+
+The stress ranges were verified against copied Python results. The peak location suggests boundary-condition sensitivity, not necessarily tooth bending failure. Mesh convergence, actual load direction, root-region stress, and physical material/load validation are pending. See [calculations.md](calculations.md) for the complete stress ranges, modeling assumptions, and data-transcription correction. The native FEM file and result screenshots have not yet been confirmed in the repository.
+
+### Exploratory material sensitivity
+The learner independently reran the preliminary single-gear FEM with PLA-generic, obtaining a maximum von Mises stress of 40.67934 MPa, 3.44% lower than the reference steel result (42.13013 MPa). The reported peak node and maximum mesh-size setting remained unchanged, and both result objects report 111,943 nodes. Extracted elastic moduli (steel 210 GPa, PLA 3.64 GPa) and maximum displacements (steel 0.946477 µm, PLA 55.554140 µm) provide a numerical displacement ratio of 58.70 versus the inverse-modulus estimate of 57.69. The PLA preset lists inconsistent conventional tensile/yield strengths; these must not be treated as design allowables. Identical mesh topology, loading, boundary conditions, root-region stress and mesh convergence remain to be established. This is an exploratory numerical comparison, not a validated material-selection or strength result. See [calculations.md](calculations.md#84-exploratory-material-comparison--pla-generic).
+
 ## 9. Limitations and improvements
-CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance.
+CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analysis is a separate, simplified load model; its peak stress is not a demonstrated safety factor or allowable torque.
 
 ## 10. Demonstrated competencies
 Instructional assessments have demonstrated torque and mechanical power calculations, ideal gear speed–torque relationships, gear ratio selection from speed requirements, angular displacement, standard spur gear diameter calculations, center distance, nominal CAD positioning, angular speed conversion, mesh force analysis, work and energy, motor operating point calculations and requirements-based candidate screening. See [engineering Q&A](engineering_qa.md) for selected verified learner responses. CAD implementation additionally demonstrates spreadsheet-driven geometry, parametric interfaces, joint-based assembly, and preliminary dependency testing. Quantitative verification remains pending.
