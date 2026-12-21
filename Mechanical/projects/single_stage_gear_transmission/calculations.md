@@ -1,6 +1,6 @@
 # M15 — Engineering calculations
 
-**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; quantitative CAD and physical validation pending.
+**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; exploratory FEM and corrected shaft displacement check completed; strength, convergence, quantitative CAD and physical validation pending.
 
 ## 1. Given parameters and units
 | Parameter | Symbol | Unit | Value |
@@ -86,7 +86,7 @@ Plate margin M = km, length Lp = a + 2M, width Wp = 2M, where k is dimensionless
 
 Ratio i = z₂/z₁ = 2 in all cases; changing common module does not alter tooth counts. Values are analytical predictions, not CAD measurements. Learner reported successful preliminary geometry and motion behavior in both experiments; actual joint radii at module 3 and exact dimensions remain unverified.
 
-## 8. Efficiency and backlash
+## 8. Efficiency, backlash and preliminary structural analysis
 
 ### 8.1 Efficiency-adjusted performance (Lesson 4.1)
 For steady forward power transmission using shaft torque and rotational speed magnitudes, η = P₂/P₁ = T₂ω₂/(T₁ω₁). With i = ω₁/ω₂:
@@ -135,7 +135,7 @@ The driving gear was exported as an isolated STEP geometry and analyzed separate
 
 Lewis nominal bending estimate with illustrative Y = 0.30: σ_b = Fₜ/(bmY) = 25/(10 × 2 × 0.30) = 4.1667 MPa. Doubling the face width with all other variables fixed gives 2.0833 MPa. This is an instructional sizing estimate, not a validated tooth strength rating.
 
-**Run 1 — learner-reported solver result and Python extraction**
+**Run 1 — exploratory edge-supported model (learner-reported solver result and Python extraction)**
 | Quantity | Minimum (MPa) | Maximum (MPa) |
 | --- | --- | --- |
 | Von Mises | 0.00004835 | 42.13013 |
@@ -145,11 +145,11 @@ Lewis nominal bending estimate with illustrative Y = 0.30: σ_b = Fₜ/(bmY) = 2
 
 Mesh maximum element-size setting: 2.0 mm (actual local element sizes and element count not yet recorded). Maximum displacement reported from UI: 946.48 nm = 0.00094648 mm. Peak von Mises node 1460, coordinates (3.54182, 1.85889, 10.0) mm. Assuming the isolated gear center is at (0,0), radial position sqrt(x²+y²) ≈ 4.0000 mm, consistent with the nominal 8 mm bore edge at the top face, not the tooth root.
 
-The initial minimum principal reading was transcribed as −241 MPa, inconsistent with the reported maximum Von Mises and global maximum-principal range. Python extraction corrected it to −24.15051 MPa. The bore-edge hotspot could be influenced by the idealized fixed constraint and stress singularity; mesh sensitivity and the stress in the loaded root region must be investigated separately. Global maximum equivalent stress must not be directly equated to the Lewis nominal root bending estimate. No yield, fatigue, contact-pressure or physical load capacity claim is made.
+The initial minimum principal reading was transcribed as −241 MPa, inconsistent with the reported maximum Von Mises and global maximum-principal range. Python extraction corrected it to −24.15051 MPa. Subsequent diagnostics identified an edge-only fixed constraint rather than the intended cylindrical bore support (see §8.5). The bore-edge hotspot could be influenced by the idealized fixed constraint and stress singularity; mesh sensitivity and the stress in the loaded root region must be investigated separately. Global maximum equivalent stress must not be directly equated to the Lewis nominal root bending estimate. No yield, fatigue, contact-pressure or physical load capacity claim is made.
 
 ### 8.4 Exploratory material comparison — PLA-generic
 
-The learner independently repeated the static FEM experiment using the FreeCAD material preset PLA-generic. The following are learner-reported console results, compared with the reference steel baseline. Both runs report a 2.0 mm maximum mesh-size setting and identical peak node coordinates; both results now report 111,943 result nodes. Identical mesh topology, applied loads, and boundary conditions still require confirmation. Material cards and displacement were subsequently extracted from the document by Python.
+The learner independently repeated the preliminary, edge-supported static FEM experiment using the FreeCAD material preset PLA-generic. The following are learner-reported console results, compared with the reference steel baseline. Both runs report a 2.0 mm maximum mesh-size setting and identical peak node coordinates; both results now report 111,943 result nodes. Identical mesh topology, applied loads, and boundary conditions still require confirmation. Material cards and displacement were subsequently extracted from the document by Python.
 
 | Quantity | PLA-generic minimum (MPa) | PLA-generic maximum (MPa) |
 | --- | ---: | ---: |
@@ -180,8 +180,72 @@ The PLA-generic material card lists ultimate tensile strength below yield streng
 
 References: [A. F. Bower, Applied Mechanics of Solids — Linear Elastic Materials](https://solidmechanics.org/Text/Chapter3_2/Chapter3_2.htm); [MIT — Mechanical properties definitions](https://web.mit.edu/course/3/3.11/www/pset03/Definitions.pdf).
 
+### 8.5 Gear FEM — boundary-condition investigation and correction
+
+When the learner inspected exaggerated deformation, the gear appeared to move rather than bend as anticipated. Python diagnostics identified `ConstraintFixed` and `ConstraintFixed001` referencing only Edge246, not the full cylindrical bore surface. Bore-region nodes were selected near the nominal radius of 4 mm (approximately 402 nodes); the reported displacement values show that the surrounding bore region was not held fixed.
+
+| Diagnostic (pre-correction) | CalculiX-Steel | PLA-Generic |
+| --- | ---: | ---: |
+| Maximum displacement among sampled bore nodes (mm) | 0.0003204271 | 0.0187382993 |
+| Maximum gear displacement (mm) | 0.0009464771 | 0.0555541400 |
+| Maximum displacement node | 13 | 13 |
+| Maximum displacement location (mm) | (20.7121, 7.41692, 0) | (20.7121, 7.41692, 0) |
+
+Corrective action: replace the edge-only reference with the complete cylindrical bore face (nominal radius 4 mm, axial width 10 mm). The learner reported completing this correction. Fresh result extraction, verification of the constrained bore nodes, and confirmation that both material analyses were rerun with the revised support remain pending. The previous numerical results in §§8.3–8.4 are retained for traceability and educational comparison only; they must not be presented as results of the corrected model or used to establish a tooth strength rating. A fully fixed bore is itself a simplified support assumption, not a shaft/gear interface contact model.
+
+### 8.6 Driving shaft — combined bending and torsion (Chapter 4.3)
+
+An isolated, nominally solid circular 8 mm diameter, 30 mm long driving shaft was analyzed in a separate FreeCAD/CalculiX document. This deliberately simplified cantilever represents a load case for learning, not the actual transmission bearing arrangement. The load diagnostic shows a combined rigid-body load at the free-end face (Face3), with reference node at (0, 0, 30) mm, transverse force along X and torque about Z. For comparison, the analytical model assumes a homogeneous isotropic elastic steel shaft with E = 210,000 MPa and ν = 0.30; the actual material properties in this shaft analysis still need to be extracted.
+
+| Input | Value |
+| --- | ---: |
+| Shaft diameter d | 8 mm |
+| Length L | 30 mm |
+| Transverse force F | 26.6 N |
+| Applied torque T | 500 N·mm (0.5 N·m) |
+
+The transverse load magnitude equals the rounded resultant of the ideal tangential and radial mesh forces: sqrt(25² + 9.10²) ≈ 26.6 N. It is applied at the end for this illustrative model, rather than at the actual axial gear position. Diagnostic unit conversions: 26,600 kg·mm/s² = 26.6 N; 500,000 kg·mm²/s² = 500 N·mm. Both are confirmed from the load-object output.
+
+**Hand calculation — elastic beam and torsion estimates**
+
+- Area second moment I = πd⁴/64 = 201.06193 mm⁴.
+- Polar second moment J = πd⁴/32 = 402.12386 mm⁴.
+- Fixed-end bending moment M = FL = 798 N·mm.
+- Nominal extreme-fiber bending stress σ_b = M(d/2)/I = 15.8757 MPa.
+- Nominal surface torsional shear stress τ = T(d/2)/J = 4.9736 MPa.
+- Nominal equivalent stress at the most highly bent outer fibers, combining bending and Saint-Venant torsion: σ_vm = sqrt(σ_b² + 3τ²) = 18.0623 MPa. This neglects localized clamp stress and is not the numerical FEM peak.
+- Euler–Bernoulli centerline free-end deflection δ_b = FL³/(3EI) = 0.005669895 mm.
+- Shear modulus G = E/[2(1 + ν)] = 80,769.23 MPa.
+- Twist angle θ = TL/(GJ) = 0.000461834 rad; tangential surface displacement (d/2)θ = 0.001847334 mm.
+- At the tip circumference on negative Y, the transverse bending displacement and positive-Z twist displacement both act along positive X. The small-displacement beam/torsion estimate for the maximum tip surface magnitude is their sum, 0.007517229 mm. This comparison accounts for both deflection and twist; it does not compare total FEM displacement with bending-only centerline deflection.
+
+**First numerical run — rejected**
+
+The initial combined-load model lacked the fixed-end constraint and had unrestrained rigid-body motion. Reported maximum von Mises 180.4640 MPa, maximum principal 122.3681 MPa, minimum principal −176.3534 MPa and maximum physical displacement approximately 4.0594 × 10¹¹ mm are invalid for structural evaluation. The base nodes also moved approximately 2.07621 × 10¹¹ mm. Solver output alone did not establish a mechanically valid model. The result was rejected before drawing any strength conclusion.
+
+**Corrected run — fixed full end face**
+
+A fixed constraint (FixedEnd, Face2) was added on the opposite end at Z = 0; the combined load remained on Face3 at Z = 30 mm. The learner reran the analysis and supplied diagnostics:
+
+| Verification item | Corrected result |
+| --- | --- |
+| Mesh object | FEMMeshGmsh |
+| Physical result nodes | 1,860 |
+| Fixed-end nodes | 77 |
+| Maximum fixed-end displacement | 0 mm |
+| Free-end nodes | 77 |
+| Maximum free-end displacement | 0.00762863 mm |
+| Maximum physical displacement | 0.00762863 mm (7.62863 µm) |
+| Peak displacement location | (approximately 0, −4, 30) mm |
+| Corrected von Mises / principal stress extrema | Not yet extracted |
+| Mesh-size setting, element order and convergence | Not yet verified |
+
+The corrected maximum displacement is 1.48% above the simplified combined analytical estimate: (0.00762863 / 0.007517229 − 1) × 100%. Its position is consistent with the predicted alignment of bending and torsion displacement. This is a preliminary numerical consistency check conditional on the assumed steel properties, not physical validation or proof of mesh convergence. Beam-theory approximations, shear deformation, end effects, numerical discretization and actual material settings can influence the difference. Corrected stress results, actual material constants, mesh parameters and refinement sensitivity must be recorded before attempting any strength comparison. No yield strength or safety factor is established.
+
+References: [FreeCAD — FEM fixed constraint](https://wiki.freecad.org/FEM_ConstraintFixed); [FreeCAD — FEM rigid body constraint](https://wiki.freecad.org/FEM_ConstraintRigidBody); [Jönköping University — Beam theory](https://mechanics.ju.se/SolidMechanics/BeamTheory.html); [Jönköping University — Torsion](https://mechanics.ju.se/SolidMechanics/Torsion.html); [A. F. Bower — Stress](https://solidmechanics.org/Text/Chapter2_3/Chapter2_3.htm).
+
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. The repaired shaft support was checked against base-node displacement and a combined beam/torsion analytical estimate. Post-correction gear results, shaft stress extrema, actual mesh settings and mesh convergence remain pending. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)

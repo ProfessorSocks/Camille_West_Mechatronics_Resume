@@ -1,0 +1,27 @@
+# E10 — Engineering Calculations
+
+**Status:** Initial manual sequence trace documented. Project-specific state encodings, Boolean functions, K-maps, gate counts and timing calculations are pending.
+
+## 1. Initial quantities
+| Quantity | Symbol | Value |
+| --- | --- | --- |
+| Target pattern | — | 1011 |
+| Pattern length | m | 4 bits |
+| Serial input | X | 0 or 1 |
+| Detection output | Z | 0 or 1 |
+| Sample position | k | One-based integer index |
+
+## 2. Manual overlap reference
+Input stream: `1011011`.
+
+| Window positions | Window | Expected detection at final sample |
+| --- | --- | --- |
+| 1–4 | 1011 | Yes |
+| 2–5 | 0110 | No |
+| 3–6 | 1101 | No |
+| 4–7 | 1011 | Yes |
+
+Two matches are expected at positions 4 and 7. Sample 4 participates in both matches. This is a manually checked functional reference, not a simulated result or a claim about output propagation timing.
+
+## 3. Future derivations
+Add learner-derived state encodings, complete tables, next-state and output equations, K-map groupings, state recovery decisions, bounded test coverage, clock and delay assumptions, and measured/model-based architecture comparisons as those activities are completed.
