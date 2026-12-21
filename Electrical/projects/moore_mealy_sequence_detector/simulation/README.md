@@ -1,0 +1,2 @@
+# Simulation artifacts
+Keep common model-validation evidence under `models/` and architecture-specific stimulus, netlists, settings and reproducible results in `moore/` and `mealy/`. Document actual software versions, model sources, pin mappings, initialization, clock/input stimulus and voltage/timing assumptions. Keep portable project-relative paths where feasible. No simulation has yet been executed for this project.

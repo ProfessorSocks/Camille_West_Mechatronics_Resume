@@ -1,0 +1,6 @@
+* Ideal behavioral XOR gate
+.SUBCKT XOR2 A B Y
+
+B1 Y 0 V=5*((V(A)>2.5)!=(V(B)>2.5))
+
+.ENDS XOR2
