@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="20mm" height="20mm" viewBox="0 0 20 20">
+  <title>Simple T-slot profile</title>
+  <desc>
+    Closed T-slot profile for import into FreeCAD.
+    Head: 12 mm wide x 3 mm tall.
+    Stem: 6 mm wide x 8 mm tall.
+  </desc>
+
+  <path
+    d="
+      M 4,4
+      H 16
+      V 7
+      H 13
+      V 15
+      H 7
+      V 7
+      H 4
+      Z
+    "
+    fill="none"
+    stroke="black"
+    stroke-width="0.25"/>
+</svg>
