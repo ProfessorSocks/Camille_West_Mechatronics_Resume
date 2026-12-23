@@ -31,9 +31,9 @@ int main(void)
     printf("flag hex = %#X and flag decimal = %u\n", status, status);
 
     // Task 4
-    uint8_t motor_state = (status & MOTOR_ENABLED) >> 0;
-    uint8_t overload_state = (status & MOTOR_OVERLOAD) >> 1;
-    uint8_t temperature_state = (status & TEMP_WARNING) >> 2;
+    uint8_t motor_state = (status & MOTOR_ENABLED) != 0u;
+    uint8_t overload_state = (status & MOTOR_OVERLOAD) != 0u;
+    uint8_t temperature_state = (status & TEMP_WARNING) != 0u;
     printf("Motor enabled: %u\nMotor overload: %u\nTemperature Warning = %u\n", motor_state, overload_state, temperature_state );
 
 
