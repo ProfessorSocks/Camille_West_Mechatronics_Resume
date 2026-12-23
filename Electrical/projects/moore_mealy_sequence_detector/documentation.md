@@ -1,6 +1,6 @@
 # E10 — Engineering Documentation
 
-**Status:** Initial requirements and one manual reference trace completed; circuit development and verification pending.
+**Status:** Mealy abstract design and manual reference trace reviewed; Moore design and circuit development pending.
 
 ## 1. Engineering objective
 Develop a gate-level Moore FSM and a Mealy FSM that recognize overlapping occurrences of `1011` in a serial input stream. Compare state storage, logic complexity and output timing while keeping the detection requirement equivalent.
@@ -31,7 +31,7 @@ Develop a gate-level Moore FSM and a Mealy FSM that recognize overlapping occurr
 For the representative stream `1011011`, the manually identified occurrences end at samples 4 and 7. The occurrences share sample 4. This trace is an expected-behavior calculation, not a measured circuit result.
 
 ## 5. Architecture and implementation
-State diagrams, transition tables, encoding choices, Boolean functions, K-maps and gate-level schematics will be added after independent derivation and design review. No final design is asserted at this checkpoint.
+The guided [Mealy state diagram and eight-entry transition table](diagrams/mealy_state_diagram.md) are recorded and reviewed at the abstract behavioral level. Four states represent relevant matched prefixes: empty, 1, 10, and 101. A match causes an output on the C-to-A transition for input 1, preserving overlap. The Moore architecture, both encodings, Boolean functions, K-maps and gate-level schematics are pending. No simulated or physical verification is asserted.
 
 ## 6. Verification and trade-offs
 See [the verification plan](tests/README.md). Record test setup, actual traces, errors, corrections, final pass/fail status and limitations. The comparison will cover state count, flip-flop count, logic complexity, reset/recovery and modeled output timing.

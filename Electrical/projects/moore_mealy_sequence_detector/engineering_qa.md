@@ -20,4 +20,8 @@
 
 **Review:** Correct. Relevant input history must be represented in state.
 
-No completed state diagram, encoded state table or circuit logic is recorded yet.
+## E10 1.1.2 — Architecture distinction
+Camille correctly identified that Moore output depends on the present state only, whereas Mealy output depends on present state and input. The distinction between output changes and stored-state changes was clarified during instruction.
+
+## E10 1.1.3 — Guided Mealy design interpretation
+Using the reviewed transition table as a reference, Camille correctly traced B → C → A for two successive 1 inputs, with outputs 0 then 1. She also correctly explained that R → A with input 1 recognizes only a partial match, whereas C → A with input 1 completes 1011 and asserts detection. Both answers were independently correct given the reference table. The full diagram was instructor-guided; independent drawing is deferred. State encodings and circuit logic are not yet derived.

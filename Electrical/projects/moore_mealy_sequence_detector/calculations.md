@@ -23,5 +23,8 @@ Input stream: `1011011`.
 
 Two matches are expected at positions 4 and 7. Sample 4 participates in both matches. This is a manually checked functional reference, not a simulated result or a claim about output propagation timing.
 
-## 3. Future derivations
+## 3. Mealy abstract-state completeness
+The guided Mealy design uses four abstract states with two possible inputs each, so the table specifies 4 × 2 = 8 state/input combinations. The [complete transition table](diagrams/mealy_state_diagram.md) defines all eight. This is an abstract completeness check, not an implementation verification.
+
+## 4. Future derivations
 Add learner-derived state encodings, complete tables, next-state and output equations, K-map groupings, state recovery decisions, bounded test coverage, clock and delay assumptions, and measured/model-based architecture comparisons as those activities are completed.
