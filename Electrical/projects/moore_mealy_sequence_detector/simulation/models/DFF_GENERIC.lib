@@ -1,0 +1,19 @@
+* E10 - Generic 5 V D flip-flop model, candidate for KiCad/ngspice validation.
+* This is an instructional XSPICE model, not a vendor-validated 74HC74 model.
+* Active-low preset and clear match the 74HC74 schematic symbol.
+* Initial Q=0; selected timing parameters are illustrative.
+* Not validated: local standalone ngspice initialization lacked XSPICE model support.
+.SUBCKT DFF_GENERIC D CLK PRE_N CLR_N Q QN
+
+A1 [D CLK PRE_N CLR_N] [DD DCLK DPREN DCLRN] ADC_DFF
+A2 DPREN DSET INV_DFF
+A3 DCLRN DRESET INV_DFF
+A4 DD DCLK DSET DRESET DQ DQN DFF_MODEL
+A5 [DQ DQN] [Q QN] DAC_DFF
+
+.MODEL ADC_DFF adc_bridge(in_low=1.5 in_high=3.5)
+.MODEL INV_DFF d_inverter(rise_delay=1n fall_delay=1n)
+.MODEL DFF_MODEL d_dff(clk_delay=10n set_delay=10n reset_delay=10n ic=0 rise_delay=1n fall_delay=1n)
+.MODEL DAC_DFF dac_bridge(out_low=0 out_high=5 t_rise=1n t_fall=1n)
+
+.ENDS DFF_GENERIC
