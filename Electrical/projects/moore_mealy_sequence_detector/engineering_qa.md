@@ -25,3 +25,6 @@ Camille correctly identified that Moore output depends on the present state only
 
 ## E10 1.1.3 — Guided Mealy design interpretation
 Using the reviewed transition table as a reference, Camille correctly traced B → C → A for two successive 1 inputs, with outputs 0 then 1. She also correctly explained that R → A with input 1 recognizes only a partial match, whereas C → A with input 1 completes 1011 and asserts detection. Both answers were independently correct given the reference table. The full diagram was instructor-guided; independent drawing is deferred. State encodings and circuit logic are not yet derived.
+
+## E10 1.1.4 — Guided Moore design interpretation
+Camille correctly identified the retained prefix 1 and next state A when a completed match (state D) receives input 1. She reasoned using the useful suffix 1 plus the new input 1, a valid shortcut for this transition. She also recognized that the Moore output waits for the active state-register clock edge. The instructor clarified that the selected clock edge is an implementation choice and that dependence on stored state is the reason for the Moore output timing. The full abstract design was guided; independent drawing remains deferred.
