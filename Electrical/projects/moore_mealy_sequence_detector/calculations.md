@@ -29,5 +29,19 @@ The guided Mealy design uses four abstract states with two possible inputs each,
 ## 4. Moore abstract-state completeness
 The Moore design has five states with two possible inputs each, so the [transition table](diagrams/moore_state_diagram.md) defines 5 × 2 = 10 combinations. Compared to the Mealy diagram, the Moore design includes one additional detection state. This is an abstract completeness check, not a circuit test.
 
-## 5. Future derivations
+## 5. Manual behavioral trace — 101011
+Initial state R in both designs; one binary input per sample.
+
+| Sample | Input X | Mealy next state | Moore next state | Logical detection event |
+| ---: | ---: | --- | --- | ---: |
+| 1 | 1 | A | A | 0 |
+| 2 | 0 | B | B | 0 |
+| 3 | 1 | C | C | 0 |
+| 4 | 0 | B | B | 0 |
+| 5 | 1 | C | C | 0 |
+| 6 | 1 | A | D | 1 |
+
+Camille independently identified the state sequence through sample 4 and both detection-state outcomes at sample 6 using the reference transition table. The target occurs at positions 3–6. These are logical event indices, not electrical waveform timestamps.
+
+## 6. Future derivations
 Add learner-derived state encodings, complete tables, next-state and output equations, K-map groupings, state recovery decisions, bounded test coverage, clock and delay assumptions, and measured/model-based architecture comparisons as those activities are completed.

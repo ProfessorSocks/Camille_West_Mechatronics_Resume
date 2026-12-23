@@ -28,3 +28,6 @@ Using the reviewed transition table as a reference, Camille correctly traced B �
 
 ## E10 1.1.4 — Guided Moore design interpretation
 Camille correctly identified the retained prefix 1 and next state A when a completed match (state D) receives input 1. She reasoned using the useful suffix 1 plus the new input 1, a valid shortcut for this transition. She also recognized that the Moore output waits for the active state-register clock edge. The instructor clarified that the selected clock edge is an implementation choice and that dependence on stored state is the reason for the Moore output timing. The full abstract design was guided; independent drawing remains deferred.
+
+## E10 1.1.5 — Manual behavioral trace (independent using reference table)
+For input 101011 starting in R, Camille correctly traced A → B → C → B through sample 4 and identified detection at sample 6, with Mealy entering A and Moore entering D. Both answers were independently correct given the transition table. Lesson 1 abstract design is reviewed; independent drawing is deferred, and no circuit simulation or physical verification has occurred.

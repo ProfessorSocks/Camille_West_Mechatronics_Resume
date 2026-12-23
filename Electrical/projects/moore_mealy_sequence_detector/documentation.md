@@ -1,6 +1,6 @@
 # E10 — Engineering Documentation
 
-**Status:** Moore and Mealy abstract designs reviewed with guidance; circuit development pending.
+**Status:** Moore and Mealy abstract designs reviewed with guidance; representative hand trace checked; circuit development pending.
 
 ## 1. Engineering objective
 Develop a gate-level Moore FSM and a Mealy FSM that recognize overlapping occurrences of `1011` in a serial input stream. Compare state storage, logic complexity and output timing while keeping the detection requirement equivalent.
@@ -28,7 +28,7 @@ Develop a gate-level Moore FSM and a Mealy FSM that recognize overlapping occurr
 - Functional detection events will be indexed by the final sampled bit; physical output timing will be evaluated separately for each architecture.
 
 ## 4. Initial design evidence
-For the representative stream `1011011`, the manually identified occurrences end at samples 4 and 7. The occurrences share sample 4. This trace is an expected-behavior calculation, not a measured circuit result.
+For the representative stream `1011011`, the manually identified occurrences end at samples 4 and 7. The occurrences share sample 4. This trace is an expected-behavior calculation, not a measured circuit result. A second manual trace for 101011 confirmed the intermediate fallback to B and detection at sample 6 for both abstract machines (see [calculations](calculations.md)).
 
 ## 5. Architecture and implementation
 The guided [Mealy state diagram and eight-entry transition table](diagrams/mealy_state_diagram.md) are recorded and reviewed at the abstract behavioral level. Four states represent relevant matched prefixes: empty, 1, 10, and 101. A match causes an output on the C-to-A transition for input 1, preserving overlap. The guided [Moore state diagram and ten-entry transition table](diagrams/moore_state_diagram.md) add a detection state D with Z=1. Outgoing transitions preserve the useful suffix after detection. Both encodings, Boolean functions, K-maps and gate-level schematics are pending. No simulated or physical verification is asserted.

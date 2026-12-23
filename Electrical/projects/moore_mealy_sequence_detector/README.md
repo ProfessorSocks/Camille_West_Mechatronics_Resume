@@ -2,7 +2,7 @@
 
 **Field:** Electrical engineering | **Supporting disciplines:** Computer engineering, digital logic, embedded systems, systems verification
 
-**Status:** In progress — Moore and Mealy abstract designs reviewed with guidance; state encoding, implementation, simulation and circuit verification pending.
+**Status:** In progress — Moore and Mealy abstract designs reviewed with guidance and representative manual trace checked; state encoding, implementation, simulation and circuit verification pending.
 
 ## Project overview
 Design and compare two synchronous finite-state machines (FSMs) that recognize overlapping occurrences of the serial binary pattern `1011`. The planned implementations use D flip-flops and combinational logic, with KiCad as the schematic environment and ngspice as the initial simulation engine, subject to model validation.
@@ -34,6 +34,7 @@ Design and compare two synchronous finite-state machines (FSMs) that recognize o
 - [x] Define the recognition requirement and verify a representative overlapping input manually.
 - [x] Review the guided Mealy state diagram and transition table.
 - [x] Review the guided Moore state diagram and transition table.
+- [x] Trace both state machines for a near-match followed by a successful detection.
 - [ ] Encode states, derive Boolean functions and minimize logic.
 - [ ] Construct both schematics and validate simulation models.
 - [ ] Execute functional and timing verification.
