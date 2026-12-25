@@ -1,6 +1,6 @@
 # M15 — Engineering calculations
 
-**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; exploratory FEM, corrected shaft displacement check and preliminary contact load-transfer check completed; strength, convergence, quantitative CAD and physical validation pending.
+**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; exploratory FEM, corrected shaft displacement check and preliminary contact load-transfer and isolated shaft torsion checks completed; strength, convergence, quantitative CAD and physical validation pending.
 
 ## 1. Given parameters and units
 | Parameter | Symbol | Unit | Value |
@@ -290,8 +290,35 @@ The X components of the left support and prescribed right loading sets are equal
 
 Sources: [Jönköping University — Gear strength, Hertz flank contact](https://mechanics.ju.se/MachineElements/gear-strength.html), [MIT OpenCourseWare — contact mechanics, line contact](https://ocw.mit.edu/courses/2-76-multi-scale-system-design-fall-2004/a529c6243da095dfd8b9fb80cc421521_lec12cont_read.pdf), [FreeCAD — FEM contact constraint](https://wiki.freecad.org/FEM_ConstraintContact), [CalculiX 2.18 — contact print and output variables](https://www.feacluster.com/CalculiX/ccx_2.18/doc/ccx/node237.html).
 
+### 8.8 Isolated driving shaft torsion (4:lab.4)
+
+Controlled comparison: duplicate the corrected combined-load shaft model (§8.6), set all force components and transverse moments to zero, retain axial torque T = 500 N·mm about Z, and retain the 8 mm diameter, 30 mm length, fixed-end constraint and existing mesh. The learner confirmed the remaining torque as 500,000 kg·mm²/s² = 500 N·mm. This isolates torsion from bending rather than repeating the combined-load experiment. The analytical reference assumes isotropic linear elastic steel, E = 210,000 MPa and ν = 0.30 (G = 80,769.23 MPa); the exact saved shaft material settings and mesh revision have not been independently inspected.
+
+For pure torsion of a uniform solid circular shaft:
+- J = πd⁴/32 = 402.12386 mm⁴.
+- Nominal maximum surface shear τ = Tr/J = 4.97359197 MPa; nominal principal stresses at a surface point are +τ, 0 and −τ.
+- Nominal von Mises equivalent stress = sqrt(3)τ = 8.61451399 MPa.
+- Elastic twist θ = TL/(GJ) = 0.00046183354 rad = 0.02646111°.
+- Tip-rim displacement in the small-angle approximation = rθ = 0.00184733416 mm.
+
+**Reported numerical results (2026-12-25).** Fresh CCX_Results, radius 4.0000 mm, length 30.0000 mm, 1,860 result nodes. Small-angle angular displacement was calculated from physical free-end rim node displacements as θ_i ≈ (x u_y − y u_x)/(x²+y²) and averaged. Maximum shear was calculated from same-node principal stress differences (σ₁ − σ₃)/2.
+
+| Quantity | Analytical reference | FEM report | Relative difference |
+| --- | ---: | ---: | ---: |
+| Maximum nominal shear vs global FEM maximum (MPa) | 4.973592 | 5.11666 | +2.8766% |
+| Maximum nominal von Mises vs global FEM maximum (MPa) | 8.614514 | 8.86231 | +2.8765% |
+| Maximum principal (MPa) | +4.973592 | +5.19577 | — |
+| Minimum principal (MPa) | −4.973592 | −5.18689 | — |
+| Fixed-end displacement (mm) | 0 | 0.000000000 | — |
+| Maximum tip-rim displacement (mm) | 0.00184733416 | 0.001847368 | +0.0018% |
+| Average free-end rim twist (rad) | 0.00046183354 | 0.000461840 | +0.0014% |
+
+The twist and displacement agree very closely with the elastic circular-shaft reference; the ~2.9% stress difference compares a nominal Saint-Venant solution with global numerical extrema. Principal extrema need not occur at the same node. Local boundary effects and mesh resolution may contribute to the discrepancy. Removing the transverse load decreased the maximum reported displacement from 0.00762863 to 0.001847368 mm (approximately 75.8% reduction). The controlled pure-torsion study completes the planned preliminary FEM learning labs. No physical test, convergence study, fatigue assessment or allowable shaft load is claimed.
+
+Source: [Jönköping University — Torsion](https://mechanics.ju.se/SolidMechanics/Torsion.html).
+
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. The repaired shaft support was checked against base-node displacement and a combined beam/torsion analytical estimate. A local tooth-flank contact model demonstrated balanced X support/loading forces and a compressive stress region; actual contact pressure and mesh convergence remain unverified. Post-correction gear results, shaft stress extrema, actual mesh revisions and mesh convergence remain pending. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. The repaired shaft support was checked against base-node displacement and a combined beam/torsion analytical estimate. A local tooth-flank contact model demonstrated balanced X support/loading forces and a compressive stress region; actual contact pressure and mesh convergence remain unverified. Isolated shaft torsion showed close agreement with analytical twist and displacement; nominal stress differences were approximately 2.9%. Post-correction tooth-bending results, corrected combined-load shaft stress extrema, actual mesh revisions and mesh convergence remain pending. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
