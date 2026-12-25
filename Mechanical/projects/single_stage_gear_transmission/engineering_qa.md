@@ -356,6 +356,21 @@ Selected correct learner responses from the single-stage gear transmission proje
 
 **Verification:** Correct for the particular joint-driven kinematic model. Spreadsheet torque values are analytical inputs rather than applied mechanical loads. A distinct structural/load model, appropriate material assumptions and verification are needed to estimate stress and deformation.
 
+*Chapter 4 — Practical performance, verification and documentation, Lesson 4.3.5 — Yield strength and factor of safety*
+
+## *A shaft has a yield strength of 250 MPa and a working von Mises stress of 50 MPa. Calculate its factor of safety.*
+
+> "n = 5"
+
+**Verification:** Correct independently: n = σ_y/σ_v = 250/50 = 5, dimensionless. This evaluates static yielding under the stated ductile-material assumptions.
+
+## *A gear material has a yield strength of 300 MPa and requires a minimum factor of safety of 4. Calculate its maximum allowable working stress.*
+
+> "σ.v = 75 MPa"
+
+**Verification:** Correct numerical result independently: σ_allow = 300/4 = 75 MPa. For the specified requirement, the actual von Mises working stress must be no greater than this allowable stress; the working stress itself is not given.
+
+
 ---
 
 Technical references: [OpenStax — Torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque), [OpenStax — Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion), [KHK — Gear Technical Reference](https://khkgears.net/new/gear_knowledge/gear_technical_reference.html), and [KHK — Calculation of Gear Dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html).
@@ -369,3 +384,5 @@ Additional Lesson 4.1 references: [OpenStax — Conservation of Energy](https://
 Additional Lesson 4.2 reference: [KHK-USA — A primer on backlash and its purpose in gear designs](https://gearsolutions.com/departments/tooth-tips/a-primer-on-backlash-its-purpose-in-gear-designs/).
 
 Additional Lesson 4.3 reference: [Jönköping University — Applied Mechanics: Gear strength](https://mechanics.ju.se/MachineElements/gear-strength.html).
+
+Additional Lesson 4.3.5 references: [Jönköping University — Normal stress and allowable stress](https://mechanics.ju.se/SolidMechanics/NormalStress.html); [MIT OpenCourseWare — Yield criteria](https://ocw.mit.edu/courses/16-21-techniques-for-structural-analysis-and-design-spring-2005/5a1f077e5d41f3b711536818029e2600_unit13_notes.pdf).
