@@ -1,7 +1,7 @@
 # M15 — Single-stage gear transmission
 
 **Field:** Mechanical engineering | **Level:** Foundational  
-**Status:** In progress — parametric CAD assembly and preliminary motion testing complete; exploratory structural FEM, corrected shaft displacement check and preliminary tooth-contact load-transfer study completed. Quantitative verification and strength assessment pending.
+**Status:** In progress — parametric CAD assembly and preliminary motion testing complete; exploratory structural FEM, corrected shaft displacement check and preliminary tooth-contact load-transfer study and isolated shaft torsion comparison completed. Quantitative verification and strength assessment pending.
 
 ## 1. Project summary
 Design and analyze a single-stage external spur-gear transmission in FreeCAD. The project will connect gear geometry with rotational speed, torque and mechanical power.
@@ -136,6 +136,22 @@ A separate FreeCAD/CalculiX model approximated the two involute flanks near the 
 
 The matching, opposite X force components from the final CalculiX data file demonstrate load transfer through the contact model. The maximum von Mises node was near the curved interface at approximately (0.01232, 0.00360, 0.20) mm. Final reported mesh properties were 0.08 mm global and 0.006 mm local, although a coarser trial was suggested following slow solving; the actual saved input mesh revision and convergence are not confirmed. The model is educational and qualitative: contact pressure was not extracted, and the reported stresses and nominal load do not establish pitting life or gear surface strength. See [calculations.md](calculations.md#87-local-tooth-flank-contact-stress--exploratory-pitting-investigation-chapter-43) for model setup, reaction vectors, Hertz prediction and limitations.
 
+### Isolated driving shaft torsion (4:lab.4)
+
+The existing corrected shaft model was duplicated and the 26.6 N transverse force removed while retaining the 0.5 N·m axial torque and nominal shaft geometry. This controlled comparison isolates twisting from bending.
+
+| Quantity | Analytical | FEM |
+| --- | ---: | ---: |
+| Maximum nominal shear / global maximum (MPa) | 4.973592 | 5.11666 |
+| Maximum nominal von Mises / global maximum (MPa) | 8.614514 | 8.86231 |
+| Maximum free-end rim displacement (mm) | 0.001847334 | 0.001847368 |
+| Average twist (rad) | 0.000461834 | 0.000461840 |
+| Fixed-end displacement (mm) | 0 | 0 |
+
+The reported FEM contains 1,860 result nodes. The maximum shear and von Mises values were approximately 2.9% above nominal elastic predictions; average twist and rim displacement differed by less than 0.01%. The comparison supports numerical consistency for the simplified model, not physical strength, fatigue life or mesh convergence. See [calculations.md](calculations.md#88-isolated-driving-shaft-torsion-4lab4) for details.
+
+The preliminary FEM learning labs are complete: 4:lab.1 tooth bending (exploratory, corrected support results pending), 4:lab.2 combined bending/torsion, 4:lab.3 tooth contact and 4:lab.4 isolated torsion. Remaining engineering validation tasks are distinct from completion of these instructional experiments.
+
 ### FEM evidence and revision status
 
 The repository contains the following native model and image files from commit [95dbb70](https://github.com/ProfessorSocks/Camille_West_Mechatronics_Resume/commit/95dbb70ab85ccd6591d61b5f8628caf49b3f671d). Their presence has been confirmed; the precise saved model revisions, image contents and displayed deformation scale have not been independently verified against the corrected runs.
@@ -148,13 +164,15 @@ The repository contains the following native model and image files from commit [
 
 Expected additional evidence for the contact study (learner reported completing the simulation on 2026-12-25; these files have not yet been independently confirmed in the repository): `FEM/gear_tooth_contact.FCStd`, `images/FEM_Tooth_Contact/` (mesh, stress contour and result summary), and the final CalculiX reaction output excerpt. Do not treat the suggested filenames as verified committed files.
 
+Expected torsion evidence (not yet independently confirmed in the repository): `FEM/driving_shaft_torsion.FCStd`, stress/deformation screenshots in `images/FEM_Shaft_Torsion/` and the result popup.
+
 ### Next verification milestones
 
 1. Confirm the authoritative gear FEM file, corrected bore boundary conditions and current shaft file revision; retain the previous runs only as clearly identified exploratory evidence.
 2. Extract fresh gear and shaft stress extrema, maximum displacement, stress hotspot locations, material properties, physical node counts and mesh settings. Record the load and support references for each run.
 3. Save screenshots of the corrected support/load setup, von Mises stress field (legend and units visible), and deformed/undeformed comparison (display magnification explicitly identified). Suggested shaft evidence folder: `images/FEM_Shaft_Stress/`.
 4. Perform a controlled mesh refinement study; distinguish localized fixed-support concentrations from representative tooth-root or shaft stress.
-5. Complete isolated shaft torsion verification. The preliminary tooth-contact study is complete; numerical pressure extraction, contact fatigue and fatigue lifetime verification remain outside the current demonstrated results. Complete dimensional checks, sampled interference checks and technical drawings before closing the project.
+5. The isolated shaft torsion and preliminary tooth-contact learning studies are complete. Numerical pressure extraction, fatigue lifetime and physical validation remain outside the current demonstrated results. Complete dimensional checks, sampled interference checks and technical drawings before closing the project.
 
 ## 9. Limitations and improvements
 CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analyses are separate, simplified load models; peak stress is not a demonstrated safety factor or allowable torque. The corrected shaft displacement is numerical evidence only. No contact fatigue, material fatigue, validated bearing-support model or mesh convergence study has been completed.
