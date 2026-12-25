@@ -1,6 +1,6 @@
 # M15 — Engineering calculations
 
-**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; exploratory FEM and corrected shaft displacement check completed; strength, convergence, quantitative CAD and physical validation pending.
+**Status:** Preliminary geometry and ideal steady-state performance analytically verified; CAD implemented; exploratory FEM, corrected shaft displacement check and preliminary contact load-transfer check completed; strength, convergence, quantitative CAD and physical validation pending.
 
 ## 1. Given parameters and units
 | Parameter | Symbol | Unit | Value |
@@ -244,8 +244,54 @@ The corrected maximum displacement is 1.48% above the simplified combined analyt
 
 References: [FreeCAD — FEM fixed constraint](https://wiki.freecad.org/FEM_ConstraintFixed); [FreeCAD — FEM rigid body constraint](https://wiki.freecad.org/FEM_ConstraintRigidBody); [Jönköping University — Beam theory](https://mechanics.ju.se/SolidMechanics/BeamTheory.html); [Jönköping University — Torsion](https://mechanics.ju.se/SolidMechanics/Torsion.html); [A. F. Bower — Stress](https://solidmechanics.org/Text/Chapter2_3/Chapter2_3.htm).
 
+### 8.7 Local tooth-flank contact stress — exploratory pitting investigation (Chapter 4.3)
+
+**Purpose:** investigate elastic compressive contact and subsurface shear stress as a precursor to surface fatigue. This is not a pitting-life prediction or a full gear-pair contact analysis.
+
+**Local model and analytical reference.** At the pitch point of the nominal unshifted external involute gears, the flank curvature radii are ρ₁ = r₁ sin α = 20 sin 20° = 6.840403 mm and ρ₂ = r₂ sin α = 40 sin 20° = 13.680806 mm. Their reduced radius R = (1/ρ₁ + 1/ρ₂)⁻¹ = 4.560269 mm. Assuming single-pair loading, identical isotropic linear elastic steel (E = 210,000 MPa, ν = 0.30), frictionless Hertzian line contact and uniform axial loading:
+
+- Reduced modulus E* = [2(1 − ν²)/E]⁻¹ = 115,384.615 MPa.
+- Full face width b = 10 mm; normal force Fₙ = 26.6 N (rounded from 25/cos 20°).
+- Uniform line load q = Fₙ/b = 2.66 N/mm.
+- Hertz contact half-width a_H = sqrt(4qR/(πE*)) = 0.01156957 mm.
+- Maximum normal pressure p₀ = 2q/(πa_H) = 146.3675 MPa.
+- The analytical maximum subsurface shear magnitude for ideal frictionless line contact is approximately 0.30p₀ (44 MPa at target load).
+
+To reduce computational cost, a 0.20 mm thick axial slice with 1 mm flank-block depth and 1 mm transverse width was constructed from the curved cylinder segments, maintaining the target line load. Target slice force F_slice = 26.6 × 0.20/10 = 0.532 N. Verified geometry popup: two separate valid solids, radii 6.8404/13.6808 mm, gap 0.005000 mm. The solids were combined as a compound without fusing, so the surfaces could interact through contact.
+
+**Proposed/implemented setup in FreeCAD:** left rear face restrained in X and Y, right rear face prescribed X displacement −0.0051 mm and restrained in Y; four axial end faces constrained in Z to approximate plane strain; two curved faces coupled by frictionless penalty contact, with assigned slope 5,000,000 GPa/m and zero clearance adjustment. Gmsh linear tetrahedral mesh, nominal global maximum size 0.08 mm, contact-face refinement 0.006 mm, minimum size 0.003 mm; CalculiX geometrically nonlinear static solve. The displacement magnitude deliberately exceeds the initial gap by 0.0001 mm; actual force is a solved reaction rather than a specified force. A screenshot showed pronounced local mesh refinement. The learner reported slow solving; a coarser 0.12/0.015/0.008 mm trial was suggested. Final reported mesh object settings remained 0.08 mm global and 0.006 mm local, so the exact mesh revision used for the solver run has not been independently established. Native saved model and solver input still require inspection.
+
+**Reported completed results (2026-12-25)**
+
+| Result | Value |
+| --- | ---: |
+| Max von Mises | 58.3807 MPa |
+| Max principal (global maximum) | 3.6816 MPa |
+| Min principal (global minimum) | −109.9432 MPa |
+| Max shear (FreeCAD MaxShear) | 30.6709 MPa |
+| Max displacement | 0.00510000 mm |
+| Peak von Mises node | 18611 |
+| Peak location (mm) | (0.01232171, 0.00359657, 0.20000000) |
+| Number of result nodes | 39,849 |
+| Reported global maximum mesh size | 0.08 mm |
+| Reported local contact mesh size | 0.006 mm |
+
+The peak node is close to the contacting flank and lies on the axial slice boundary. The displacement includes prescribed gap-closure translation, not just elastic deformation. Global minimum principal stress and global maximum von Mises/shear may be at different nodes; they cannot be combined as if they were a single stress tensor. Neither the minimum principal stress nor the von Mises maximum is the actual contact pressure.
+
+**Load-transfer check:** learner extracted final-time (time = 1.0) `ContactMesh.dat` total force vectors (N):
+
+| Node set | Fx | Fy | Fz |
+| --- | ---: | ---: | ---: |
+| LEFTSUPPORT | +0.574009 | +2.656177 × 10⁻⁷ | −2.910511 × 10⁻⁴ |
+| CONTACTLOADING | −0.574009 | −2.656177 × 10⁻⁷ | −1.424818 × 10⁻⁴ |
+| AXIALRESTRAINT | +2.779220 × 10⁻⁴ | +2.736881 × 10⁻⁴ | +5.622212 × 10⁻¹⁴ |
+
+The X components of the left support and prescribed right loading sets are equal and opposite to the reported precision; these validate transmission of the principal compressive load for the trial. Other components are small; node-set totals can involve overlapping constraint sets and must not be blindly summed as independent reactions. The solved X reaction magnitude of 0.574009 N is 7.8964% greater than the 0.532 N target. The analytical reference should be recalculated using q_actual = 0.574009/0.20 = 2.870045 N/mm. Since both p₀ and a_H scale with sqrt(q), the load-adjusted Hertz estimate is p₀ = 152.0366 MPa and total contact width 2a_H = 0.02403536 mm. The corresponding ideal maximum subsurface shear estimate is 45.61 MPa, while the reported FEM maximum shear is 30.67 MPa. The roughly 32.8% lower FEM value is a preliminary discrepancy, not evidence of validated pressure or shear accuracy; contact penalty stiffness, limited mesh resolution, finite block geometry, nodal recovery and boundary conditions may matter. Actual numerical contact pressure, contact patch width and convergence remain unmeasured. This static analysis demonstrates a plausible compressive load transfer and stress distribution, not crack initiation, wear, cyclic fatigue, pitting life or component safety.
+
+Sources: [Jönköping University — Gear strength, Hertz flank contact](https://mechanics.ju.se/MachineElements/gear-strength.html), [MIT OpenCourseWare — contact mechanics, line contact](https://ocw.mit.edu/courses/2-76-multi-scale-system-design-fall-2004/a529c6243da095dfd8b9fb80cc421521_lec12cont_read.pdf), [FreeCAD — FEM contact constraint](https://wiki.freecad.org/FEM_ConstraintContact), [CalculiX 2.18 — contact print and output variables](https://www.feacluster.com/CalculiX/ccx_2.18/doc/ccx/node237.html).
+
 ## 9. Calculation verification
-Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. The repaired shaft support was checked against base-node displacement and a combined beam/torsion analytical estimate. Post-correction gear results, shaft stress extrema, actual mesh settings and mesh convergence remain pending. Design remains preliminary; no material, shaft or gear strength rating established.
+Gear ratio, integer tooth count, all six diameters and center distance and both angular speed conversions independently recalculated and confirmed. Tangential and radial force predictions and ideal output torque were independently checked after corrective unit-conversion practice. Ideal shaft power and transferred energy agree exactly before rounding; hypothetical motor screening checked against both requirements. Nominal spreadsheet values and qualitative assembly views were inspected. Coupled motion and parametric behavior were reported by the learner. Exact CAD dimensions, angular ratio and sampled interference remain unverified. The repaired shaft support was checked against base-node displacement and a combined beam/torsion analytical estimate. A local tooth-flank contact model demonstrated balanced X support/loading forces and a compressive stress region; actual contact pressure and mesh convergence remain unverified. Post-correction gear results, shaft stress extrema, actual mesh revisions and mesh convergence remain pending. Design remains preliminary; no material, shaft or gear strength rating established.
 
 ## 10. Technical references
 - [Jönköping University — Applied Mechanics: Spur Gears](https://mechanics.ju.se/MachineElements/spur-gears.html)
