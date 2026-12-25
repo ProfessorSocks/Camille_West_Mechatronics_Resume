@@ -1,7 +1,7 @@
 # M15 — Single-stage gear transmission
 
 **Field:** Mechanical engineering | **Level:** Foundational  
-**Status:** In progress — parametric CAD assembly and preliminary motion testing complete; exploratory structural FEM and corrected shaft displacement check completed. Quantitative verification and strength assessment pending.
+**Status:** In progress — parametric CAD assembly and preliminary motion testing complete; exploratory structural FEM, corrected shaft displacement check and preliminary tooth-contact load-transfer study completed. Quantitative verification and strength assessment pending.
 
 ## 1. Project summary
 Design and analyze a single-stage external spur-gear transmission in FreeCAD. The project will connect gear geometry with rotational speed, torque and mechanical power.
@@ -118,6 +118,24 @@ A separate 8 mm diameter, 30 mm long solid shaft cantilever model was analyzed u
 
 The deformation magnitude and location are consistent with the simplified analytical prediction. The nominal hand-calculated combined bending/torsion equivalent stress is 18.06 MPa, not an extracted FEM maximum. No actual bearing-support configuration, validated load capacity or physical material strength is established. Detailed calculations, incorrect-run diagnostics and limitations are in [calculations.md](calculations.md#86-driving-shaft--combined-bending-and-torsion-chapter-43).
 
+### Tooth-flank contact stress — exploratory pitting investigation
+
+A separate FreeCAD/CalculiX model approximated the two involute flanks near the nominal pitch point using curved steel segments. The 0.20 mm axial slice, plane-strain approximation, frictionless contact and 0.005 mm starting gap were chosen for a computationally practical study. The target slice load was 0.532 N, scaled from the nominal 26.6 N normal force across the full 10 mm face width. A −0.0051 mm prescribed displacement closed the gap and induced compression. Geometry verification confirmed two valid, separated solids and the intended radii.
+
+| Quantity | Reported result |
+| --- | ---: |
+| Maximum von Mises stress | 58.3807 MPa |
+| Maximum / minimum principal stress (global extrema) | +3.6816 / −109.9432 MPa |
+| Maximum shear stress | 30.6709 MPa |
+| Maximum displacement (including gap closure) | 0.00510000 mm |
+| Result nodes | 39,849 |
+| Final X reaction at fixed support | +0.574009 N |
+| Final X reaction at prescribed loading | −0.574009 N |
+| Difference between actual and target force | +7.90% |
+| Hertz analytical peak pressure at actual load | 152.04 MPa (not FEM contact pressure) |
+
+The matching, opposite X force components from the final CalculiX data file demonstrate load transfer through the contact model. The maximum von Mises node was near the curved interface at approximately (0.01232, 0.00360, 0.20) mm. Final reported mesh properties were 0.08 mm global and 0.006 mm local, although a coarser trial was suggested following slow solving; the actual saved input mesh revision and convergence are not confirmed. The model is educational and qualitative: contact pressure was not extracted, and the reported stresses and nominal load do not establish pitting life or gear surface strength. See [calculations.md](calculations.md#87-local-tooth-flank-contact-stress--exploratory-pitting-investigation-chapter-43) for model setup, reaction vectors, Hertz prediction and limitations.
+
 ### FEM evidence and revision status
 
 The repository contains the following native model and image files from commit [95dbb70](https://github.com/ProfessorSocks/Camille_West_Mechatronics_Resume/commit/95dbb70ab85ccd6591d61b5f8628caf49b3f671d). Their presence has been confirmed; the precise saved model revisions, image contents and displayed deformation scale have not been independently verified against the corrected runs.
@@ -128,13 +146,15 @@ The repository contains the following native model and image files from commit [
 - [DrivingGear001 STEP geometry](cad/single_stage_gear_transmission_test-DrivingGear001.step) — component export.
 - [Tooth-bending evidence](images/FEM_Tooth_Bending/): [Before](images/FEM_Tooth_Bending/Before.png), [deformation image 1](images/FEM_Tooth_Bending/tooth_bending_Factor_106.png), [deformation image 2](images/FEM_Tooth_Bending/tooth_bending_Factor_56.2.png).
 
+Expected additional evidence for the contact study (learner reported completing the simulation on 2026-12-25; these files have not yet been independently confirmed in the repository): `FEM/gear_tooth_contact.FCStd`, `images/FEM_Tooth_Contact/` (mesh, stress contour and result summary), and the final CalculiX reaction output excerpt. Do not treat the suggested filenames as verified committed files.
+
 ### Next verification milestones
 
 1. Confirm the authoritative gear FEM file, corrected bore boundary conditions and current shaft file revision; retain the previous runs only as clearly identified exploratory evidence.
 2. Extract fresh gear and shaft stress extrema, maximum displacement, stress hotspot locations, material properties, physical node counts and mesh settings. Record the load and support references for each run.
 3. Save screenshots of the corrected support/load setup, von Mises stress field (legend and units visible), and deformed/undeformed comparison (display magnification explicitly identified). Suggested shaft evidence folder: `images/FEM_Shaft_Stress/`.
 4. Perform a controlled mesh refinement study; distinguish localized fixed-support concentrations from representative tooth-root or shaft stress.
-5. Evaluate remaining relevant failure mechanisms, including surface contact/pitting and fatigue, separately from linear static bending simulations. Complete dimensional checks, sampled interference checks and technical drawings before closing the project.
+5. Complete isolated shaft torsion verification. The preliminary tooth-contact study is complete; numerical pressure extraction, contact fatigue and fatigue lifetime verification remain outside the current demonstrated results. Complete dimensional checks, sampled interference checks and technical drawings before closing the project.
 
 ## 9. Limitations and improvements
 CAD implementation and preliminary motion testing are complete. No physical prototype, measured efficiency, quantitative backlash measurement or load-capacity validation has been completed. CAD kinematic constraints alone do not establish actual tooth contact, strength or physical performance. The preliminary elastic FEM analyses are separate, simplified load models; peak stress is not a demonstrated safety factor or allowable torque. The corrected shaft displacement is numerical evidence only. No contact fatigue, material fatigue, validated bearing-support model or mesh convergence study has been completed.
