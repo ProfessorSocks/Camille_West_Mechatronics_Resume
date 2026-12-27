@@ -1,4 +1,4 @@
-# Cumulative Electrical Equation Reference
+# EE-R01 — Engineering Calculations and Equation Reference
 
 **Scope:** Established Chapter 1 relationships and supporting expressions encountered so far. Expand at completed milestones. These are not universal substitutes for model assumptions.
 

@@ -1,4 +1,4 @@
-# Engineering Notebook — Investigations and Progress
+# EE-R01 — Engineering Questions, Answers and Investigations
 
 **Project:** EE-R01  
 **Initial record:** 2026-12-27  
@@ -8,7 +8,7 @@
 
 ### 1.1.1 — Ideal source and resistance
 
-🟨 Under an ideal steady-state DC model using an ohmic resistor, current depends on the voltage across the resistor and its resistance.
+Under an ideal steady-state DC model using an ohmic resistor, current depends on the voltage across the resistor and its resistance.
 
 **Investigation L1.1-A:** Determine the effects of varying source voltage and load resistance independently. The initial analytical model consists of an ideal source, ideal switch, one resistor and ideal connecting wires.
 
@@ -23,13 +23,13 @@ The learner independently calculated all four current values and identified the 
 
 **Conclusions:** At fixed V, doubling R halves I. At fixed R, doubling V doubles I. Doubling V and R together preserves the same I but changes the load's power. An ideal open switch interrupts the loop and produces zero steady-state current.
 
-🟥 Ideal voltage sources, resistors and switches do not capture finite source capability, contact resistance, leakage, component heating or transient effects.
+Ideal voltage sources, resistors and switches do not capture finite source capability, contact resistance, leakage, component heating or transient effects.
 
-**Status:** Analytically checked; circuit-level simulation remains planned. Candidate follow-up: T-001, see [requirements register](requirements_and_verification.md).
+**Status:** Analytically checked; circuit-level simulation remains planned. Candidate follow-up: T-001, see [requirements register](tests/verification_matrix.md).
 
 ### 1.1.2 — Charge flow and conservation
 
-🟪 Current is a rate of net charge transfer through a cross-section. Under steady-state conditions without net charge accumulation, total current entering a simple junction equals total outgoing current.
+Current is a rate of net charge transfer through a cross-section. Under steady-state conditions without net charge accumulation, total current entering a simple junction equals total outgoing current.
 
 **Independent application:**
 
@@ -41,17 +41,17 @@ These are hypothetical numerical cases, not measured robot currents. The latter 
 
 ### 1.1.3 — Microscopic charge movement
 
-🟪 Drift velocity is the average directional velocity of mobile carriers. In metallic conductors, electron drift is opposite conventional current.
+Drift velocity is the average directional velocity of mobile carriers. In metallic conductors, electron drift is opposite conventional current.
 
-⚫ The microscopic expression for current magnitude is I = n q A v_d, for a uniform cross-section, single carrier class with constant density and uniform perpendicular drift speed. This relationship is recorded as supplementary physics; the independent derivation has not been demonstrated.
+The microscopic expression for current magnitude is I = n q A v_d, for a uniform cross-section, single carrier class with constant density and uniform perpendicular drift speed. This relationship is recorded as supplementary physics; the independent derivation has not been demonstrated.
 
-🟥 Electron drift speed and electrical signal propagation speed are distinct. The microscopic equation alone does not establish a wire's current capacity or temperature rise.
+Electron drift speed and electrical signal propagation speed are distinct. The microscopic equation alone does not establish a wire's current capacity or temperature rise.
 
 ### 1.2 — Electric potential and energy
 
-🟨 Voltage represents potential-energy difference per unit charge. For energy supplied by an ideal constant-voltage source: E = VQ, using transferred charge magnitude and positive source voltage.
+Voltage represents potential-energy difference per unit charge. For energy supplied by an ideal constant-voltage source: E = VQ, using transferred charge magnitude and positive source voltage.
 
-⚫ Guided example: 6 V × 4 C = 24 J. Energy capacity depends on transferable charge as well as voltage.
+Guided example: 6 V × 4 C = 24 J. Energy capacity depends on transferable charge as well as voltage.
 
 **Status:** Introduced; application not yet assessed. Next: reference nodes, source limitations, Ohmic behavior and power.
 
@@ -71,4 +71,4 @@ These are hypothetical numerical cases, not measured robot currents. The latter 
 
 Use numbered topics, date, circuit/model revision, explicit variable units, predicted values, observed values, comparison and limitations. Do not mark a lab complete until the evidence relevant to that lab is reviewed. Attach actual schematics, plots and exported data when available rather than replacing them with narrative.
 
-See [lab workflow](lab_and_evidence_workflow.md) and [equation reference](equation_reference.md).
+See [lab workflow](tests/README.md) and [equation reference](calculations.md).

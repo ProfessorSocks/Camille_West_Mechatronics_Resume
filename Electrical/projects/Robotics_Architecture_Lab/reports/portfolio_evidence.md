@@ -8,11 +8,11 @@ This project develops a virtual modular robot electronics architecture connectin
 
 | Competency / artifact | Evidence now | Future evidence needed |
 |---|---|---|
-| Electrical analysis | [Initial DC and charge-flow calculations](engineering_notebook.md) | KiCad DC operating point/sweep comparison |
-| System architecture | [Conceptual block diagram and interface register](conceptual_architecture.md) | Quantified rail, signal, connector and load interfaces |
-| Requirements and verification | [Draft traceability register](requirements_and_verification.md) | Approved acceptance criteria and actual test outputs |
-| Reproducible laboratory practice | [Lab protocol](lab_and_evidence_workflow.md) | Actual simulator setup, model sources, CSVs, plots and conclusions |
-| Component selection/trade studies | [Candidate decision and risk register](design_decisions_and_risks.md) | Datasheet-based comparisons and chosen devices |
+| Electrical analysis | [Initial DC and charge-flow calculations](../engineering_qa.md) | KiCad DC operating point/sweep comparison |
+| System architecture | [Conceptual block diagram and interface register](../architecture/system_architecture.md) | Quantified rail, signal, connector and load interfaces |
+| Requirements and verification | [Draft traceability register](../tests/verification_matrix.md) | Approved acceptance criteria and actual test outputs |
+| Reproducible laboratory practice | [Lab protocol](../tests/README.md) | Actual simulator setup, model sources, CSVs, plots and conclusions |
+| Component selection/trade studies | [Candidate decision and risk register](../architecture/design_decisions_and_risks.md) | Datasheet-based comparisons and chosen devices |
 | Power electronics | Not implemented | Regulator choices, power budgets and modeled responses |
 | Motor drive and protection | Not implemented | Circuit design, transient waveforms, stress/fault analysis |
 | Analog/sensor electronics | Not implemented | Signal-conditioning designs, measurement-model interpretation |
@@ -44,4 +44,4 @@ This project develops a virtual modular robot electronics architecture connectin
 
 Until supported by evidence, do not claim completed PCBs, verified safety, physical operation, production deployment, completed course chapters, or independently demonstrated design capability. Keep the narrative current as artifacts are earned.
 
-See [roadmap](project_roadmap.md), [requirements](requirements_and_verification.md), and [notebook](engineering_notebook.md).
+See [roadmap](../planning/project_roadmap.md), [requirements](../tests/verification_matrix.md), and [notebook](../engineering_qa.md).

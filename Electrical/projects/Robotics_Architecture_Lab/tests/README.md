@@ -40,7 +40,7 @@ For downloaded models, check whether they may be redistributed before committing
 
 ## 3. Candidate first KiCad experiment (T-001)
 
-**Planned circuit:** ideal voltage source, an ideal resistor, explicit ground reference. Compare observed operating-point resistor voltage/current and calculated power to the four analytical configurations in [the notebook](engineering_notebook.md).
+**Planned circuit:** ideal voltage source, an ideal resistor, explicit ground reference. Compare observed operating-point resistor voltage/current and calculated power to the four analytical configurations in [the notebook](../engineering_qa.md).
 
 **Controls:** fixed voltage for the resistance-change pair; fixed resistance for the voltage-change pair. Record current sign convention and result units. Choose tolerance before evaluating simulation output. Reproduce all cases and record deviations. No SPICE output exists yet; do not mark this test passed.
 
