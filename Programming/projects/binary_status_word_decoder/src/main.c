@@ -34,24 +34,8 @@ int main(void)
     uint8_t motor_state = (status & MOTOR_ENABLED) != 0u;
     uint8_t overload_state = (status & MOTOR_OVERLOAD) != 0u;
     uint8_t temperature_state = (status & TEMP_WARNING) != 0u;
-    printf("Motor enabled: %u\nMotor overload: %u\nTemperature Warning = %u\n", motor_state, overload_state, temperature_state );
+        printf("Motor enabled: %u\nMotor overload: %u\nTemperature Warning = %u\n", motor_state, overload_state, temperature_state );
 
-
-    // 
-    // Part 2
-    // 
-    // status |= MOTOR_ENABLED;
-    // Task 1
-    if ((status & MOTOR_ENABLED) != 0u)
-    {
-        printf("Motor Enabled\n");
-    }
-    else
-    {
-        printf("Motor Disabled\n");
-    }
-
-    // Task 2
 
     return 0;
 }
