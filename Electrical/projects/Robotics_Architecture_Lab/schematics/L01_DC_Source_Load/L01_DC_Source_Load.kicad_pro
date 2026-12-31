@@ -424,7 +424,7 @@
         "version": 0
       },
       "model_mode": 4,
-      "workbook_filename": ""
+      "workbook_filename": "L01_DC_Source_Load.wbk"
     },
     "page_layout_descr_file": "",
     "plot_directory": "",
@@ -438,7 +438,7 @@
         "uuid": "5972dd39-f32b-46db-94f4-85503de9f56e"
       }
     ],
-    "used_designators": "#FLG1,#GND1,R1,V1",
+    "used_designators": "#FLG1,#GND1,R1-2,Rinternal1,Rload1,V1",
     "variants": []
   },
   "sheets": [

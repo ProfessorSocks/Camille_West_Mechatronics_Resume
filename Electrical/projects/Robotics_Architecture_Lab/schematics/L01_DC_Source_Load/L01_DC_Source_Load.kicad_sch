@@ -637,13 +637,13 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 92.71) (xy 115.57 92.71)
+			(xy 93.98 90.17) (xy 93.98 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5cf1614a-51a6-4f0b-b603-14330b421d53")
+		(uuid "6e8dcaf6-cb92-4694-ace6-efae226940f0")
 	)
 	(wire
 		(pts
@@ -657,13 +657,43 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 92.71) (xy 115.57 93.98)
+			(xy 115.57 90.17) (xy 115.57 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a886e876-0635-4cb2-9474-18356b5ac0be")
+	)
+	(wire
+		(pts
+			(xy 106.68 90.17) (xy 115.57 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac004a56-fc89-49c7-8601-3ada23ee6a7f")
+	)
+	(wire
+		(pts
+			(xy 99.06 90.17) (xy 93.98 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfc9a03f-06b5-4ca6-a16d-b809452cfbb4")
+	)
+	(label "VOUT"
+		(at 113.03 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2db22b51-43e0-4c8f-9993-d06ebf237486")
 	)
 	(label "VIN"
 		(at 104.14 92.71 0)
@@ -765,7 +795,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5fb585c0-1da7-4a1b-b751-d6232ae0c194")
-		(property "Reference" "R1"
+		(property "Reference" "Rload1"
 			(at 118.11 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -776,7 +806,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "10"
 			(at 118.11 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -829,7 +859,7 @@
 		(instances
 			(project "L01_DC_Source_Load"
 				(path "/5972dd39-f32b-46db-94f4-85503de9f56e"
-					(reference "R1")
+					(reference "Rload1")
 					(unit 1)
 				)
 			)
@@ -858,7 +888,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5"
+		(property "Value" "12"
 			(at 97.79 98.9301 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -946,6 +976,86 @@
 			(project "L01_DC_Source_Load"
 				(path "/5972dd39-f32b-46db-94f4-85503de9f56e"
 					(reference "V1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 102.87 90.17 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8757ead2-7131-4a54-b223-b971d7b16376")
+		(property "Reference" "Rinternal1"
+			(at 102.87 83.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1"
+			(at 102.87 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 91.948 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 102.87 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "01c6b104-c36f-4835-a75e-6978425c20b2")
+		)
+		(pin "1"
+			(uuid "11d97c88-98b8-4cb1-a8d8-d948c8b0968a")
+		)
+		(instances
+			(project "L01_DC_Source_Load"
+				(path "/5972dd39-f32b-46db-94f4-85503de9f56e"
+					(reference "Rinternal1")
 					(unit 1)
 				)
 			)
