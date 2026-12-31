@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <minwindef.h>
 
 #define MOTOR_ENABLED   (1u << 0)
 #define MOTOR_OVERLOAD  (1u << 1)
@@ -9,6 +10,7 @@
 #define LOW_BATTERY     (1u << 5)
 #define EMERGENCY_STOP  (1u << 6)
 #define SYSTEM_READY    (1u << 7)
+#define GOOD 0u
 
 
 
@@ -36,6 +38,52 @@ int main(void)
     uint8_t temperature_state = (status & TEMP_WARNING) != 0u;
         printf("Motor enabled: %u\nMotor overload: %u\nTemperature Warning = %u\n", motor_state, overload_state, temperature_state );
 
+// 2.2.5
+    //task 1
+    if ((status & MOTOR_ENABLED) == 1){
+        printf("Motor : ENABLED\n");
+    }
+    else{
+        printf("Motor : DISABLED\n");
+    }
+
+    //task 2
+    if ((status & MOTOR_OVERLOAD) != GOOD){
+        printf("Overload : DETECTED\n");
+    }
+    else{
+        printf("Overload : NONE\n");
+    }
+
+    if ((status & TEMP_WARNING) != GOOD){
+        printf("Temperature: WARNING\n");
+    }
+    else{
+        printf("Temperature: NO WARNING\n");
+    }
+
+    if ((status & SENSOR_FAULT) != GOOD){
+        printf("Sensor: FAULT\n");
+    }
+    else{
+        printf("Sensor: NO FAULT\n");
+    }
+
+    //TASK 3
+
+    if ((status & LOW_BATTERY) != GOOD){
+        printf("Battery: LOW\n");
+    }
+    else{
+        printf("Battery: NOT LOW\n");
+    }
+
+    if ((status & COMM_ACTIVE) != GOOD){
+        printf("Communication: ACTIVE\n");
+    }
+    else{
+        printf("Communication: INACTIVE\n");
+    }
 
     return 0;
 }
