@@ -13,7 +13,7 @@
 #define GOOD 0u
 
 
-uint8_t calculateSystem(uint8_t status);
+void calculateSystem(uint8_t status);
 
 int main(void)
 {
@@ -86,11 +86,17 @@ int main(void)
     // }
 
   // 2.2.8
-  int8_t word;
-  printf("enter status word\n");
-  scanf("%x", &word);
-  calculateSystem(word);
+  unsigned int word;
 
+  printf("Enter status word (00-FF): ");
+
+  if (scanf("%x", &word) != 1 || word > UINT8_MAX)
+  {
+      printf("Invalid status word.\n");
+      return 1;
+  }
+
+calculateSystem((uint8_t)word);
 
   return 0;
 }
@@ -107,7 +113,7 @@ uint8_t calculateSystem(uint8_t status){
     printf("Fault detected\n");
   }
   
-  if(~((status & EMERGENCY_STOP)) && (status & MOTOR_ENABLED)){
+  if(!((status & EMERGENCY_STOP)) && (status & MOTOR_ENABLED)){
     printf("Motor running permitted\n");
   }
   return 0;
