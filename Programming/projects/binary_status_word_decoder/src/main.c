@@ -96,13 +96,13 @@ int main(void)
       return 1;
   }
 
-calculateSystem((uint8_t)word);
+  calculateSystem((uint8_t)word);
 
   return 0;
 }
 
 
-uint8_t calculateSystem(uint8_t status){
+void calculateSystem(uint8_t status){
     printf("status word hex = 0x%X\n", status);
 
   if ((status & COMM_ACTIVE) && (status & SYSTEM_READY)){
