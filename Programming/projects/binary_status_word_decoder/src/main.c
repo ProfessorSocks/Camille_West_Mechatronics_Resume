@@ -17,7 +17,6 @@ void calculateSystem(uint8_t status);
 
 int main(void)
 {
-    uint8_t status = 0x97;
 
 
 
@@ -116,5 +115,4 @@ void calculateSystem(uint8_t status){
   if(!((status & EMERGENCY_STOP)) && (status & MOTOR_ENABLED)){
     printf("Motor running permitted\n");
   }
-  return 0;
 }
