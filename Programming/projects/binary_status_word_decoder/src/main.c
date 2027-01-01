@@ -13,77 +13,102 @@
 #define GOOD 0u
 
 
-
+uint8_t calculateSystem(uint8_t status);
 
 int main(void)
 {
-    uint8_t status = 0;
+    uint8_t status = 0x97;
 
 
 
-    // task 2
-    status |= SYSTEM_READY;
-    status |= COMM_ACTIVE;
-    status |= MOTOR_ENABLED;
-    printf("flag hex = %#X and flag decimal = %u\n", status, status);
-    // task 3
-    status |= TEMP_WARNING;
-    status |= MOTOR_OVERLOAD;
-    status &= (uint8_t)~MOTOR_ENABLED;
-    printf("flag hex = %#X and flag decimal = %u\n", status, status);
+    // // task 2
+    // status |= SYSTEM_READY;
+    // status |= COMM_ACTIVE;
+    // status |= MOTOR_ENABLED;
+    // printf("flag hex = %#X and flag decimal = %u\n", status, status);
+    // // task 3
+    // status |= TEMP_WARNING;
+    // status |= MOTOR_OVERLOAD;
+    // status &= (uint8_t)~MOTOR_ENABLED;
+    // printf("flag hex = %#X and flag decimal = %u\n", status, status);
 
-    // Task 4
-    uint8_t motor_state = (status & MOTOR_ENABLED) != 0u;
-    uint8_t overload_state = (status & MOTOR_OVERLOAD) != 0u;
-    uint8_t temperature_state = (status & TEMP_WARNING) != 0u;
-        printf("Motor enabled: %u\nMotor overload: %u\nTemperature Warning = %u\n", motor_state, overload_state, temperature_state );
+    // // Task 4
+    // uint8_t motor_state = (status & MOTOR_ENABLED) != 0u;
+    // uint8_t overload_state = (status & MOTOR_OVERLOAD) != 0u;
+    // uint8_t temperature_state = (status & TEMP_WARNING) != 0u;
+    //     printf("Motor enabled: %u\nMotor overload: %u\nTemperature Warning = %u\n", motor_state, overload_state, temperature_state );
 
 // 2.2.5
-    //task 1
-    if ((status & MOTOR_ENABLED) == 1){
-        printf("Motor : ENABLED\n");
-    }
-    else{
-        printf("Motor : DISABLED\n");
-    }
+    // //task 1
+    // if ((status & MOTOR_ENABLED) == 1){
+    //     printf("Motor : ENABLED\n");
+    // }
+    // else{
+    //     printf("Motor : DISABLED\n");
+    // }
 
-    //task 2
-    if ((status & MOTOR_OVERLOAD) != GOOD){
-        printf("Overload : DETECTED\n");
-    }
-    else{
-        printf("Overload : NONE\n");
-    }
+    // //task 2
+    // if ((status & MOTOR_OVERLOAD) != GOOD){
+    //     printf("Overload : DETECTED\n");
+    // }
+    // else{
+    //     printf("Overload : NONE\n");
+    // }
 
-    if ((status & TEMP_WARNING) != GOOD){
-        printf("Temperature: WARNING\n");
-    }
-    else{
-        printf("Temperature: NO WARNING\n");
-    }
+    // if ((status & TEMP_WARNING) != GOOD){
+    //     printf("Temperature: WARNING\n");
+    // }
+    // else{
+    //     printf("Temperature: NO WARNING\n");
+    // }
 
-    if ((status & SENSOR_FAULT) != GOOD){
-        printf("Sensor: FAULT\n");
-    }
-    else{
-        printf("Sensor: NO FAULT\n");
-    }
+    // if ((status & SENSOR_FAULT) != GOOD){
+    //     printf("Sensor: FAULT\n");
+    // }
+    // else{
+    //     printf("Sensor: NO FAULT\n");
+    // }
 
-    //TASK 3
+    // //TASK 3
 
-    if ((status & LOW_BATTERY) != GOOD){
-        printf("Battery: LOW\n");
-    }
-    else{
-        printf("Battery: NOT LOW\n");
-    }
+    // if ((status & LOW_BATTERY) != GOOD){
+    //     printf("Battery: LOW\n");
+    // }
+    // else{
+    //     printf("Battery: NOT LOW\n");
+    // }
 
-    if ((status & COMM_ACTIVE) != GOOD){
-        printf("Communication: ACTIVE\n");
-    }
-    else{
-        printf("Communication: INACTIVE\n");
-    }
+    // if ((status & COMM_ACTIVE) != GOOD){
+    //     printf("Communication: ACTIVE\n");
+    // }
+    // else{
+    //     printf("Communication: INACTIVE\n");
+    // }
 
-    return 0;
+  // 2.2.8
+  int8_t word;
+  printf("enter status word\n");
+  scanf("%x", &word);
+  calculateSystem(word);
+
+
+  return 0;
+}
+
+
+uint8_t calculateSystem(uint8_t status){
+    printf("status word hex = 0x%X\n", status);
+
+  if ((status & COMM_ACTIVE) && (status & SYSTEM_READY)){
+    printf("System operational\n");
+  }
+
+  if((status & MOTOR_OVERLOAD) || (status & TEMP_WARNING) || (status & SENSOR_FAULT)){
+    printf("Fault detected\n");
+  }
+  
+  if(~((status & EMERGENCY_STOP)) && (status & MOTOR_ENABLED)){
+    printf("Motor running permitted\n");
+  }
+  return 0;
 }
